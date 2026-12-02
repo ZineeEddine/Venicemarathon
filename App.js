@@ -6,6 +6,10 @@ import LoginScreen from './presentation/screens/LoginScreen';
 import RegisterScreen from './presentation/screens/RegisterScreen';
 import MainScreen from './presentation/screens/MainScreen';
 
+
+import ChangePasswordScreen from './presentation/screens/ChangePasswordScreen';
+import LanguageScreen from './presentation/screens/LanguageScreen';
+
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -21,6 +25,8 @@ export default function App() {
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Register" component={RegisterScreen} />
         <Stack.Screen name="Main" component={MainScreen} />
+        <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
+        <Stack.Screen name="Language" component={LanguageScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
