@@ -1,69 +1,106 @@
-
+import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import {
-  Text,
-  View,
-  TextInput,
-  TouchableOpacity,
-} from 'react-native';
+import FloatingBackButton from '../components/FloatingBackButton';
 
-import AuthStyles from '../../styles/AuthStyles';
+const LANGUAGES = [
+  { code: 'fr', flag: '🇫🇷', label: 'Français' },
+  { code: 'es', flag: '🇪🇸', label: 'Español' },
+  { code: 'it', flag: '🇮🇹', label: 'Italiano' },
+  { code: 'pt', flag: '🇵🇹', label: 'Português' },
+  { code: 'de', flag: '🇩🇪', label: 'Deutsch' },
+  { code: 'en', flag: '🇬🇧', label: 'English' },
+];
 
-export default function RegisterScreen({ navigation }) {
+export default function LanguageScreen({ navigation }) {
+  const [selected, setSelected] = useState('fr');
+
+  const current = LANGUAGES.find((l) => l.code === selected);
+
+  const save = () => {
+    console.log('Langue sauvegardée :', selected);
+    navigation.goBack();
+  };
+
   return (
-    <View style={AuthStyles.container}>
+    <View style={styles.container}>
       <StatusBar style="dark" />
+      <FloatingBackButton onPress={() => navigation.goBack()} />
 
-      <View style={AuthStyles.form}>
-        <Text style={AuthStyles.title}>
-          Créer un compte
-        </Text>
+      <Text style={styles.title}>Sélectionner une langue</Text>
 
-        <Text style={AuthStyles.subtitle}>
-          Rejoignez Vernci Marathon !
-        </Text>
-
-        <Text style={AuthStyles.label}>Nom complet</Text>
-
-        <TextInput
-          style={AuthStyles.input}
-          placeholder="Votre nom complet"
-          autoCapitalize="words"
+      <View style={styles.middle}>
+        <FlatList
+          data={LANGUAGES}
+          horizontal
+          keyExtractor={(item) => item.code}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.list}
+          renderItem={({ item }) => {
+            const active = item.code === selected;
+            return (
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => setSelected(item.code)}
+                style={[styles.circle, active && styles.circleActive]}
+              >
+                <Text style={styles.flag}>{item.flag}</Text>
+              </TouchableOpacity>
+            );
+          }}
         />
 
-        <Text style={AuthStyles.label}>Email</Text>
-
-        <TextInput
-          style={AuthStyles.input}
-          placeholder="Votre adresse email"
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
-
-        <Text style={AuthStyles.label}>Mot de passe</Text>
-
-        <TextInput
-          style={AuthStyles.input}
-          placeholder="Créer un mot de passe"
-          secureTextEntry
-        />
-
-        <TouchableOpacity style={AuthStyles.primaryButton}>
-          <Text style={AuthStyles.primaryButtonText}>
-            Créer mon compte
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={AuthStyles.secondaryButton}
-          onPress={() => navigation.navigate('Login')}
-        >
-          <Text style={AuthStyles.secondaryButtonText}>
-            Déjà un compte ? Se connecter
-          </Text>
-        </TouchableOpacity>
+        <Text style={styles.selectedLabel}>{current.label}</Text>
       </View>
+
+      <TouchableOpacity style={styles.button} onPress={save}>
+        <Text style={styles.buttonText}>Valider</Text>
+      </TouchableOpacity>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F4F6FA',
+    paddingHorizontal: 25,
+    paddingTop: 120,
+    paddingBottom: 40,
+  },
+  title: { fontSize: 28, fontWeight: 'bold', color: '#1746A2' },
+  middle: { flex: 1, justifyContent: 'center' },
+  list: { paddingVertical: 20, paddingHorizontal: 5, gap: 16 },
+  circle: {
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    backgroundColor: '#FFF',
+    borderWidth: 3,
+    borderColor: 'transparent',
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  circleActive: { borderColor: '#1746A2' },
+  flag: { fontSize: 46 },
+  selectedLabel: {
+    textAlign: 'center',
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#333',
+    marginTop: 10,
+  },
+  button: {
+    backgroundColor: '#1746A2',
+    padding: 16,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  buttonText: { color: '#FFF', fontSize: 16, fontWeight: 'bold' },
+});

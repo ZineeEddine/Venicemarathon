@@ -1,46 +1,37 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-export default function SettingsView({
-  onLanguage,
-  onPassword,
-  onLogout,
-}) {
+import { MARKERS } from '../markers';
+import BottomSheet from './BottomSheet';
+
+const UNITS = [
+  { code: 'km', label: 'Kilomètres (km)' },
+  { code: 'mi', label: 'Miles (mi)' },
+];
+
+export default function SettingsView({ onLanguage, onPassword, onLogout }) {
+  const [unit, setUnit] = useState('km');
+  const [marker, setMarker] = useState('coliseum');
+  const [sheet, setSheet] = useState(null); // null | 'unit' | 'marker'
+
   const items = [
-    {
-      id: 'language',
-      label: 'Changer de langue',
-      icon: 'language-outline',
-      onPress: onLanguage,
-    },
-    {
-      id: 'password',
-      label: 'Changer de mot de passe',
-      icon: 'lock-closed-outline',
-      onPress: onPassword,
-    },
-    {
-      id: 'marker',
-      label: 'Changer de marqueur',
-      icon: 'navigate-outline',
-      onPress: () => {},
-    },
-    {
-      id: 'distance',
-      label: "Changer d'unité de distance",
-      icon: 'speedometer-outline',
-      onPress: () => {},
-    },
-    {
-      id: 'logout',
-      label: 'Se déconnecter',
-      icon: 'log-out-outline',
-      onPress: onLogout,
-      danger: true,
-    },
+    { id: 'language', label: 'Changer de langue', icon: 'language-outline', onPress: onLanguage },
+    { id: 'password', label: 'Changer de mot de passe', icon: 'lock-closed-outline', onPress: onPassword },
+    { id: 'marker', label: 'Changer de marqueur', icon: 'navigate-outline', onPress: () => setSheet('marker') },
+    { id: 'distance', label: "Changer d'unité de distance", icon: 'speedometer-outline', onPress: () => setSheet('unit') },
+    { id: 'logout', label: 'Se déconnecter', icon: 'log-out-outline', onPress: onLogout, danger: true },
   ];
+
+  const saveUnit = () => {
+    console.log('Unité sauvegardée :', unit);
+    setSheet(null);
+  };
+
+  const saveMarker = () => {
+    console.log('Marqueur sauvegardé :', marker);
+    setSheet(null);
+  };
 
   return (
     <View style={styles.container}>
@@ -58,41 +49,77 @@ export default function SettingsView({
             size={24}
             color={item.danger ? '#D32F2F' : '#1746A2'}
           />
-
-          <Text
-            style={[
-              styles.label,
-              item.danger && styles.danger,
-            ]}
-          >
+          <Text style={[styles.label, item.danger && styles.danger]}>
             {item.label}
           </Text>
-
-          <Ionicons
-            name="chevron-forward"
-            size={20}
-            color="#999"
-          />
+          <Ionicons name="chevron-forward" size={20} color="#999" />
         </TouchableOpacity>
       ))}
+
+      {/* Layer unité */}
+      <BottomSheet
+        visible={sheet === 'unit'}
+        title="Unité de distance"
+        onClose={() => setSheet(null)}
+        onSave={saveUnit}
+      >
+        {UNITS.map((u) => (
+          <TouchableOpacity
+            key={u.code}
+            activeOpacity={0.8}
+            style={styles.row}
+            onPress={() => setUnit(u.code)}
+          >
+            <Text style={styles.rowText}>{u.label}</Text>
+            {unit === u.code && (
+              <Ionicons name="checkmark-circle" size={24} color="#1746A2" />
+            )}
+          </TouchableOpacity>
+        ))}
+      </BottomSheet>
+
+      {/* Layer marqueur */}
+      <BottomSheet
+        visible={sheet === 'marker'}
+        title="Choisir un marqueur"
+        onClose={() => setSheet(null)}
+        onSave={saveMarker}
+      >
+        <View style={styles.markers}>
+          {MARKERS.map((m) => {
+            const MarkerIcon = m.Component;
+            return (
+              <TouchableOpacity
+                key={m.code}
+                activeOpacity={0.8}
+                onPress={() => setMarker(m.code)}
+                style={[
+                  styles.markerOuter,
+                  marker === m.code && styles.markerSelected,
+                ]}
+              >
+                <MarkerIcon width={40} height={40} />
+
+                {marker === m.code && (
+                  <Ionicons
+                    name="checkmark-circle"
+                    size={18}
+                    color="#1746A2"
+                    style={styles.markerCheck}
+                  />
+                )}
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      </BottomSheet>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingTop: 120,
-    paddingHorizontal: 25,
-  },
-
-  title: {
-    fontSize: 30,
-    fontWeight: 'bold',
-    color: '#1746A2',
-    marginBottom: 25,
-  },
-
+  container: { flex: 1, paddingTop: 120, paddingHorizontal: 25 },
+  title: { fontSize: 30, fontWeight: 'bold', color: '#1746A2', marginBottom: 25 },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -106,16 +133,42 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
   },
+  label: { flex: 1, marginLeft: 15, fontSize: 16, fontWeight: '600', color: '#333' },
+  danger: { color: '#D32F2F' },
 
-  label: {
-    flex: 1,
-    marginLeft: 15,
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333',
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#EEE',
   },
+  rowText: { fontSize: 16, color: '#333' },
 
-  danger: {
-    color: '#D32F2F',
+  markers: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  markerOuter: {
+    width: 58,
+    height: 58,
+    borderRadius: 16,
+    borderWidth: 2,
+    borderColor: 'transparent',
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'relative',
+  },
+  markerSelected: { borderColor: '#1746A2', backgroundColor: '#EEF3FF' },
+  markerCheck: {
+    position: 'absolute',
+    top: -7,
+    right: -7,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
   },
 });
