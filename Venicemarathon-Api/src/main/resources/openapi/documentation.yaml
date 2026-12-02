@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: Venicemarathon API
+  description: API de l'application de running (connexion et sessions de sport).
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local
+tags:
+  - name: Health
+    description: Etat de l'API (supervision / orchestration)
+paths:
+  /:
+    get:
+      summary: Hello world
+      responses:
+        "200":
+          description: L'API répond
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Hello, World!
+  /health/up:
+    get:
+      tags: [Health]
+      summary: Liveness - le process tourne
+      responses:
+        "200":
+          description: API en vie
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+              example:
+                status: UP
+  /health/ready:
+    get:
+      tags: [Health]
+      summary: Readiness - l'API est prête à recevoir du trafic
+      responses:
+        "200":
+          description: API prête
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+              example:
+                status: READY
+        "503":
+          description: API pas prête (démarrage ou arrêt en cours)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+              example:
+                status: NOT_READY
+  /health/down:
+    get:
+      tags: [Health]
+      summary: Simule une API indisponible (test de supervision)
+      responses:
+        "503":
+          description: Toujours 503
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+              example:
+                status: DOWN
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [UP, DOWN, READY, NOT_READY]
