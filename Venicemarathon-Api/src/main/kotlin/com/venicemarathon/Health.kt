@@ -1,4 +1,4 @@
-package com.venicemarathon
+package com.venicemarathon.com.venicemarathon
 
 import io.ktor.http.*
 import io.ktor.server.application.*
@@ -6,14 +6,7 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import java.util.concurrent.atomic.AtomicBoolean
 
-/**
- * Endpoints de supervision (publics, sans authentification) :
- *  - GET /health/up    -> 200 : le process tourne (liveness)
- *  - GET /health/ready -> 200 si l'API est prête, 503 sinon (readiness)
- *  - GET /health/down  -> 503 : simule une API indisponible
- *
- * Plus tard, /health/ready vérifiera aussi la connexion à la base de données.
- */
+
 fun Application.configureHealth() {
     val ready = AtomicBoolean(false)
 

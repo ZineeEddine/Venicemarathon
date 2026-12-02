@@ -3,7 +3,4 @@ ktor:
     port: 8080
   application:
     modules:
-      - com.venicemarathon.MonitoringKt.configureMonitoring
-      - com.venicemarathon.HealthKt.configureHealth
-      - com.venicemarathon.SwaggerKt.configureSwagger
-      - com.venicemarathon.RoutingKt.configureRouting
+      - com.venicemarathon.com.venicemarathon.ApplicationKt.module

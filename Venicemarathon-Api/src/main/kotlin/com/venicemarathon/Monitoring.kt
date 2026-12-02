@@ -1,4 +1,4 @@
-package com.venicemarathon
+package com.venicemarathon.com.venicemarathon
 
 import io.ktor.server.application.*
 import io.ktor.server.plugins.calllogging.*
