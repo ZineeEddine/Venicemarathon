@@ -1,8 +1,8 @@
-
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import {
-  View,
+  Animated,
+  Easing,
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
@@ -10,26 +10,32 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 
 const ITEMS = [
-  {
-    id: 'statistics',
-    icon: 'stats-chart-outline',
-  },
-  {
-    id: 'running',
-    icon: 'walk-outline',
-  },
-  {
-    id: 'settings',
-    icon: 'settings-outline',
-  },
+  { id: 'statistics', icon: 'stats-chart-outline' },
+  { id: 'running', icon: 'walk-outline' },
+  { id: 'settings', icon: 'settings-outline' },
 ];
 
 export default function FloatingBottomNav({
   selected,
   onSelect,
+  visible = true,
 }) {
+  const translateY = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(translateY, {
+      toValue: visible ? 0 : 160, // sort par le bas de l'écran
+      duration: 350,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    }).start();
+  }, [visible, translateY]);
+
   return (
-    <View style={styles.container}>
+    <Animated.View
+      pointerEvents={visible ? 'box-none' : 'none'}
+      style={[styles.container, { transform: [{ translateY }] }]}
+    >
       {ITEMS.map((item) => {
         const active = selected === item.id;
 
@@ -38,10 +44,7 @@ export default function FloatingBottomNav({
             key={item.id}
             activeOpacity={0.75}
             onPress={() => onSelect(item.id)}
-            style={[
-              styles.button,
-              active && styles.activeButton,
-            ]}
+            style={[styles.button, active && styles.activeButton]}
           >
             <Ionicons
               name={item.icon}
@@ -51,7 +54,7 @@ export default function FloatingBottomNav({
           </TouchableOpacity>
         );
       })}
-    </View>
+    </Animated.View>
   );
 }
 
