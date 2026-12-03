@@ -58,3 +58,19 @@ dependencies {
 kotlin {
     jvmToolchain(21)
 }
+
+// charge-env : variables lues dans ../launch puis .env
+tasks.named<JavaExec>("run") {
+    val pattern = Regex("""(DATABASE_URL|DATABASE_USER|DATABASE_PASSWORD|JWT_SECRET)=("[^"]*"|'[^']*'|[^\s]+)""")
+    val found = mutableMapOf<String, String>()
+    listOf(file("../launch"), file(".env")).filter { it.isFile }.forEach { source ->
+        source.readLines().filterNot { it.trim().startsWith("#") }.forEach { line ->
+            pattern.findAll(line).forEach { m ->
+                val value = m.groupValues[2].removeSurrounding("\"").removeSurrounding("'")
+                if (value.isNotEmpty()) found.putIfAbsent(m.groupValues[1], value)
+            }
+        }
+    }
+    found.forEach { (key, value) -> environment(key, value) }
+    println("Variables chargées : " + found.keys)
+}
