@@ -1,0 +1,23 @@
+export const createRun = ({
+  id,
+  title = null,
+  startedAt,
+  endedAt = null,
+  distanceM,
+  durationS,
+  avgSpeedMps = null,
+  caloriesKcal = null,
+  createdAt,
+  updatedAt,
+}) => ({
+  id,
+  title,
+  startedAt,
+  endedAt,
+  distanceM,
+  durationS,
+  avgSpeedMps,
+  caloriesKcal,
+  createdAt,
+  updatedAt,
+});
