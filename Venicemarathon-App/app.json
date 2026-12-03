@@ -27,7 +27,8 @@
           "locationWhenInUsePermission": "Venice Marathon utilise ta position pour afficher la carte et tracer ton run."
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ]
   }
 }

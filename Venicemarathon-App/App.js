@@ -1,17 +1,56 @@
-
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useFonts } from 'expo-font';
 import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, View } from 'react-native';
 
-import LoginScreen from './presentation/screens/LoginScreen';
-import RegisterScreen from './presentation/screens/RegisterScreen';
-import MainScreen from './presentation/screens/MainScreen';
+import { AuthProvider, useAuth } from './presentation/context/AuthContext';
+
 import ChangePasswordScreen from './presentation/screens/ChangePasswordScreen';
+import ForgotPasswordScreen from './presentation/screens/ForgotPasswordScreen';
 import LanguageScreen from './presentation/screens/LanguageScreen';
+import LoginScreen from './presentation/screens/LoginScreen';
+import MainScreen from './presentation/screens/MainScreen';
+import RegisterScreen from './presentation/screens/RegisterScreen';
+import ResetPasswordScreen from './presentation/screens/ResetPasswordScreen';
 
 const Stack = createNativeStackNavigator();
+
+function RootNavigator() {
+    const { session, restoring } = useAuth();
+
+    if (restoring) {
+        return (
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                <ActivityIndicator size="large" color="#1746A2" />
+            </View>
+        );
+    }
+
+    return (
+        <Stack.Navigator
+            screenOptions={{
+                headerShown: false,
+                animation: 'slide_from_right',
+            }}
+        >
+            {session ? (
+                <>
+                    <Stack.Screen name="Main" component={MainScreen} />
+                    <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
+                    <Stack.Screen name="Language" component={LanguageScreen} />
+                </>
+            ) : (
+                <>
+                    <Stack.Screen name="Login" component={LoginScreen} />
+                    <Stack.Screen name="Register" component={RegisterScreen} />
+                    <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+                    <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
+                </>
+            )}
+        </Stack.Navigator>
+    );
+}
 
 export default function App() {
     const [fontsLoaded] = useFonts({
@@ -21,26 +60,16 @@ export default function App() {
     if (!fontsLoaded) {
         return (
             <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <ActivityIndicator size="large" />
+                <ActivityIndicator size="large" color="#1746A2" />
             </View>
         );
     }
 
     return (
-        <NavigationContainer>
-            <Stack.Navigator
-                initialRouteName="Login"
-                screenOptions={{
-                    headerShown: false,
-                    animation: 'slide_from_right',
-                }}
-            >
-                <Stack.Screen name="Login" component={LoginScreen} />
-                <Stack.Screen name="Register" component={RegisterScreen} />
-                <Stack.Screen name="Main" component={MainScreen} />
-                <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
-                <Stack.Screen name="Language" component={LanguageScreen} />
-            </Stack.Navigator>
-        </NavigationContainer>
+        <AuthProvider>
+            <NavigationContainer>
+                <RootNavigator />
+            </NavigationContainer>
+        </AuthProvider>
     );
 }
