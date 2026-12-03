@@ -1,15 +1,20 @@
+
 import { AppError, ErrorCode } from '../error/AppError';
 
 const SECRETS = ['password', 'currentPassword', 'newPassword', 'token'];
 
-// Logs en développement uniquement, mots de passe et tokens masqués.
 function log(...args) {
-  if (typeof __DEV__ !== 'undefined' && __DEV__) console.log('[API]', ...args.filter((a) => a !== undefined));
+  if (typeof __DEV__ !== 'undefined' && __DEV__) {
+    console.log('[API]', ...args.filter((a) => a !== undefined));
+  }
 }
 
 function mask(data) {
   if (!data || typeof data !== 'object') return data;
-  return JSON.stringify(data, (key, value) => (SECRETS.includes(key) ? '***' : value));
+
+  return JSON.stringify(data, (key, value) =>
+      SECRETS.includes(key) ? '***' : value
+  );
 }
 
 function parse(text) {
@@ -20,7 +25,6 @@ function parse(text) {
   }
 }
 
-/** Enveloppe de fetch : URL de base, JSON, token Bearer et timeout. */
 export default class HttpClient {
   constructor({ baseUrl, timeoutMs, tokenProvider }) {
     this.baseUrl = baseUrl;
@@ -29,19 +33,31 @@ export default class HttpClient {
   }
 
   async request(method, path, { body, authenticated = false } = {}) {
-    const headers = { Accept: 'application/json' };
-    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    const headers = {
+      Accept: 'application/json',
+    };
+
+    if (body !== undefined) {
+      headers['Content-Type'] = 'application/json';
+    }
 
     if (authenticated) {
       const token = await this.tokenProvider();
-      if (token) headers.Authorization = `Bearer ${token}`;
+
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
     }
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    const timer = setTimeout(
+        () => controller.abort(),
+        this.timeoutMs
+    );
 
     const url = `${this.baseUrl}${path}`;
     const start = Date.now();
+
     log(`--> ${method} ${url}`, mask(body));
 
     try {
@@ -51,16 +67,37 @@ export default class HttpClient {
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: controller.signal,
       });
-      // Le corps est lu ici pour que le timeout couvre aussi sa réception.
+
       const text = await response.text();
-      log(`<-- ${response.status} ${method} ${url} (${Date.now() - start} ms)`, mask(parse(text)));
-      return { status: response.status, ok: response.ok, text };
+
+      log(
+          `<-- ${response.status} ${method} ${url} (${Date.now() - start} ms)`,
+          mask(parse(text))
+      );
+
+      // Toujours retourner la même structure, même pour HTTP 204.
+      return {
+        status: response.status,
+        ok: response.ok,
+        text,
+      };
     } catch (e) {
-      log(`xxx ${method} ${url} (${Date.now() - start} ms)`, String(e));
+      log(
+          `xxx ${method} ${url} (${Date.now() - start} ms)`,
+          String(e)
+      );
+
       if (controller.signal.aborted) {
-        throw new AppError({ code: ErrorCode.TIMEOUT, message: `Le serveur met trop de temps à répondre (${this.baseUrl}).` });
+        throw new AppError({
+          code: ErrorCode.TIMEOUT,
+          message: `Le serveur met trop de temps à répondre (${this.baseUrl}).`,
+        });
       }
-      throw new AppError({ code: ErrorCode.NETWORK, message: `Impossible de joindre le serveur (${this.baseUrl}).` });
+
+      throw new AppError({
+        code: ErrorCode.NETWORK,
+        message: `Impossible de joindre le serveur (${this.baseUrl}).`,
+      });
     } finally {
       clearTimeout(timer);
     }

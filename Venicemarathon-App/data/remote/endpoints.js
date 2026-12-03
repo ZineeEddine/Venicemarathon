@@ -6,3 +6,11 @@ export const AUTH_ENDPOINTS = {
   resetPassword: '/auth/reset-password',
   changePassword: '/auth/change-password',
 };
+
+export const RUN_ENDPOINTS = {
+  create: '/runs',
+  list: '/runs',
+  getById: (id) => `/runs/${encodeURIComponent(id)}`,
+  delete: (id) => `/runs/${encodeURIComponent(id)}`,
+};
+
