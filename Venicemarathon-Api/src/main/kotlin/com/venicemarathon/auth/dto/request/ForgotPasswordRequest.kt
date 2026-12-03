@@ -1,4 +1,4 @@
-package com.venicemarathon.com.venicemarathon.auth.dto.request
+package com.venicemarathon.auth.dto.request
 
 import kotlinx.serialization.Serializable
 

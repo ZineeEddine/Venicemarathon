@@ -1,6 +1,6 @@
 package com.venicemarathon.auth.mapper
 
-import com.venicemarathon.com.venicemarathon.auth.dto.request.ForgotPasswordRequest
+import com.venicemarathon.auth.dto.request.ForgotPasswordRequest
 import com.venicemarathon.com.venicemarathon.auth.mapper.toCommand
 import kotlin.test.Test
 import kotlin.test.assertEquals

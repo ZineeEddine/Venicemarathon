@@ -147,3 +147,14 @@ ALTER TABLE runs                  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE run_points            ENABLE ROW LEVEL SECURITY;
 
 COMMIT;
+
+-- supprime les courses de test non terminées (elles violeraient la nouvelle contrainte)
+DELETE FROM runs WHERE status <> 'completed';
+
+ALTER TABLE runs DROP CONSTRAINT runs_status_chk;
+ALTER TABLE runs ADD CONSTRAINT runs_status_chk CHECK (status = 'completed');
+ALTER TABLE runs ALTER COLUMN status SET DEFAULT 'completed';
+
+DROP TABLE IF EXISTS run_points;
+
+COMMIT;

@@ -1,6 +1,6 @@
 package com.venicemarathon.com.venicemarathon.auth.route
 
-import com.venicemarathon.com.venicemarathon.auth.dto.request.ForgotPasswordRequest
+import com.venicemarathon.auth.dto.request.ForgotPasswordRequest
 import com.venicemarathon.com.venicemarathon.auth.dto.response.MessageResponse
 import com.venicemarathon.com.venicemarathon.auth.mapper.toCommand
 import com.venicemarathon.com.venicemarathon.auth.service.ForgotPasswordService
