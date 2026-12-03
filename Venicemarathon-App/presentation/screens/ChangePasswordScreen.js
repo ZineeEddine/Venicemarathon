@@ -1,27 +1,27 @@
 import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Alert, Text, View, TextInput, TouchableOpacity } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 
+import { authUseCases } from '../../di/container';
 import AuthStyles from '../../styles/AuthStyles';
 import FloatingBackButton from '../components/FloatingBackButton';
+import FormError from '../components/FormError';
+import FormField from '../components/FormField';
+import SubmitButton from '../components/SubmitButton';
+import useAsyncAction from '../hooks/useAsyncAction';
 
 export default function ChangePasswordScreen({ navigation }) {
-  const [current, setCurrent] = useState('');
-  const [next, setNext] = useState('');
-  const [confirm, setConfirm] = useState('');
-  const [error, setError] = useState(null);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmation, setConfirmation] = useState('');
+  const { loading, error, run } = useAsyncAction();
 
-  const submit = () => {
-    if (!current || !next || !confirm) return setError('Remplis tous les champs.');
-    if (next.length < 6) return setError('Le nouveau mot de passe doit faire au moins 6 caractères.');
-    if (next !== confirm) return setError('La confirmation ne correspond pas.');
-
-    setError(null);
-    // TODO : appeler ton API ici
-    Alert.alert('Succès', 'Mot de passe modifié.', [
-      { text: 'OK', onPress: () => navigation.goBack() },
-    ]);
-  };
+  const submit = () =>
+    run(async () => {
+      const message = await authUseCases.changePassword.execute({ currentPassword, newPassword, confirmation });
+      Alert.alert('Succès', message);
+      navigation.goBack();
+    });
 
   return (
     <View style={AuthStyles.container}>
@@ -32,40 +32,12 @@ export default function ChangePasswordScreen({ navigation }) {
         <Text style={AuthStyles.title}>Mot de passe</Text>
         <Text style={AuthStyles.subtitle}>Modifie ton mot de passe</Text>
 
-        <Text style={AuthStyles.label}>Mot de passe actuel</Text>
-        <TextInput
-          style={AuthStyles.input}
-          placeholder="Mot de passe actuel"
-          secureTextEntry
-          value={current}
-          onChangeText={setCurrent}
-        />
+        <FormField label="Mot de passe actuel" placeholder="Mot de passe actuel" secureTextEntry autoCapitalize="none" value={currentPassword} onChangeText={setCurrentPassword} />
+        <FormField label="Nouveau mot de passe" placeholder="Nouveau mot de passe" secureTextEntry autoCapitalize="none" value={newPassword} onChangeText={setNewPassword} />
+        <FormField label="Confirmation" placeholder="Confirmer le mot de passe" secureTextEntry autoCapitalize="none" value={confirmation} onChangeText={setConfirmation} />
 
-        <Text style={AuthStyles.label}>Nouveau mot de passe</Text>
-        <TextInput
-          style={AuthStyles.input}
-          placeholder="Nouveau mot de passe"
-          secureTextEntry
-          value={next}
-          onChangeText={setNext}
-        />
-
-        <Text style={AuthStyles.label}>Confirmation</Text>
-        <TextInput
-          style={AuthStyles.input}
-          placeholder="Confirmer le mot de passe"
-          secureTextEntry
-          value={confirm}
-          onChangeText={setConfirm}
-        />
-
-        {error && (
-          <Text style={{ color: '#D32F2F', marginBottom: 12 }}>{error}</Text>
-        )}
-
-        <TouchableOpacity style={AuthStyles.primaryButton} onPress={submit}>
-          <Text style={AuthStyles.primaryButtonText}>Enregistrer</Text>
-        </TouchableOpacity>
+        <FormError message={error} />
+        <SubmitButton title="Enregistrer" loading={loading} onPress={submit} />
       </View>
     </View>
   );

@@ -1,20 +1,24 @@
 import React, { useState } from 'react';
 
-import { View, Text, StyleSheet, StatusBar } from 'react-native';
+import { Alert, View, Text, StyleSheet, StatusBar } from 'react-native';
 
 import FloatingBottomNav from '../components/FloatingBottomNav';
 import FloatingBackButton from '../components/FloatingBackButton';
 import RunningView from '../components/RunningView';
 import SettingsView from '../components/SettingsView';
+import { useAuth } from '../context/AuthContext';
 
 export default function MainScreen({ navigation }) {
   const [selected, setSelected] = useState('running');
   const [sessionActive, setSessionActive] = useState(false);
 
-  const content = {
-    statistics: 'Statistiques',
-    settings: 'Paramètres',
-  };
+  const { logout } = useAuth();
+
+  const confirmLogout = () =>
+    Alert.alert('Déconnexion', 'Veux-tu te déconnecter ?', [
+      { text: 'Annuler', style: 'cancel' },
+      { text: 'Se déconnecter', style: 'destructive', onPress: logout },
+    ]);
 
   return (
     <View style={styles.container}>
@@ -32,13 +36,13 @@ export default function MainScreen({ navigation }) {
         <SettingsView
           onLanguage={() => navigation.navigate('Language')}
           onPassword={() => navigation.navigate('ChangePassword')}
-          onLogout={() => navigation.replace('Login')}
+          onLogout={confirmLogout}
         />
       )}
 
       {/* Pas de retour au Login pendant un run */}
       {!sessionActive && (
-        <FloatingBackButton onPress={() => navigation.replace('Login')} />
+        <FloatingBackButton onPress={confirmLogout} />
       )}
 
       <FloatingBottomNav

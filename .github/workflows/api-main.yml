@@ -41,3 +41,25 @@ jobs:
           name: test-report-main
           path: Venicemarathon-Api/build/reports/tests/test/
           if-no-files-found: ignore
+
+  app-test:
+    name: App unit tests (main)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Venicemarathon-App/package-lock.json
+
+      - name: Install dependencies
+        working-directory: Venicemarathon-App
+        run: npm ci
+
+      - name: Run unit tests
+        working-directory: Venicemarathon-App
+        run: npm run test:ci
