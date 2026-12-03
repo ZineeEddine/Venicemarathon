@@ -1,0 +1,28 @@
+# Gradle / Kotlin
+.gradle/
+build/
+.kotlin/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / config locale (Supabase, JWT secret...)
+.env
+.env.*
+!.env.example
+local.properties
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
