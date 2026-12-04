@@ -11,13 +11,4 @@
 -keep class com.swmansion.reanimated.** { *; }
 -keep class com.facebook.react.turbomodule.** { *; }
 
-# AndroidX Startup / WorkManager / Room (empêche le crash au démarrage sur WorkDatabase)
--keep class androidx.startup.** { *; }
--keep class androidx.work.** { *; }
--keep class androidx.work.impl.** { *; }
--keep class androidx.room.** { *; }
--keepclassmembers class * extends androidx.room.RoomDatabase {
-    <init>();
-}
--dontwarn androidx.work.impl.**
-
+# Add any project specific keep options here:

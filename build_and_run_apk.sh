@@ -106,7 +106,7 @@ echo "🎉 DEPLOIEMENT REUSSI !"
 echo "=================================================="
 echo "• L'application est installée et lancée sur le téléphone."
 echo "• L'API répond sur http://127.0.0.1:$API_PORT via ADB reverse."
-echo "• Google Maps est configuré avec la clé API d'Android."
+echo "• OpenStreetMap est utilisé pour la carte (sans dépendance Google Maps)."
 echo "=================================================="
 
 
