@@ -9,7 +9,7 @@ describe('OsmMapView', () => {
     WebView.mockInjectJavaScript.mockClear();
   });
 
-  test('renders WebView with self-contained OpenStreetMap Leaflet HTML and baseUrl', async () => {
+  test('renders WebView with self-contained OpenStreetMap Leaflet HTML', async () => {
     await render(
       <OsmMapView
         position={{ latitude: 45.4408, longitude: 12.3155 }}
@@ -18,7 +18,7 @@ describe('OsmMapView', () => {
     );
 
     const webview = screen.getByTestId('osm-map-view');
-    expect(webview.props.source.baseUrl).toBe('https://venicemarathon.app/');
+    expect(webview.props.source.baseUrl).toBeUndefined();
     expect(webview.props.source.html).toContain('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
     expect(webview.props.source.html).toContain('window.__updateOsmMap');
     expect(webview.props.source.html).toContain('45.4408, 12.3155');

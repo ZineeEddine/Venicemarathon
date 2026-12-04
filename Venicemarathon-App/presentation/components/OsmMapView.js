@@ -5,7 +5,6 @@ import { WebView } from 'react-native-webview';
 import { buildOsmMapHtml } from './map/osmMapHtml';
 
 const DEFAULT_CENTER = { latitude: 45.4408, longitude: 12.3155 };
-const MAP_BASE_URL = 'https://venicemarathon.app/';
 
 /**
  * Carte OpenStreetMap autonome basée sur Leaflet dans une WebView.
