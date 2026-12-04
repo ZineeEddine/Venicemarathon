@@ -30,24 +30,25 @@ jest.mock('expo-keep-awake', () => ({
   deactivateKeepAwake: jest.fn(),
 }));
 
-jest.mock('react-native-maps', () => {
+jest.mock('react-native-webview', () => {
   const React = require('react');
   const { View } = require('react-native');
 
-  const MockMapView = React.forwardRef(({ children, ...props }, ref) => {
+  const injectJavaScript = jest.fn();
+
+  const MockWebView = React.forwardRef((props, ref) => {
     React.useImperativeHandle(ref, () => ({
-      animateToRegion: jest.fn(),
+      injectJavaScript,
+      postMessage: jest.fn(),
     }));
-    return React.createElement(View, { testID: 'map-view', ...props }, children);
+    return React.createElement(View, { testID: props.testID || 'webview', ...props });
   });
 
-  const Marker = (props) => React.createElement(View, { testID: 'map-marker', ...props });
-  const Polyline = (props) => React.createElement(View, { testID: 'map-polyline', ...props });
+  MockWebView.mockInjectJavaScript = injectJavaScript;
 
   return {
     __esModule: true,
-    default: MockMapView,
-    Marker,
-    Polyline,
+    default: MockWebView,
+    WebView: MockWebView,
   };
 });

@@ -64,6 +64,7 @@ const styles = StyleSheet.create({
     bottom: 30,
     left: 25,
     right: 25,
+    zIndex: 20,
 
     flexDirection: 'row',
     justifyContent: 'space-between',

@@ -7,7 +7,7 @@ import {
   deactivateKeepAwake,
 } from 'expo-keep-awake';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import {
   ActivityIndicator,
@@ -18,7 +18,7 @@ import {
   View,
 } from 'react-native';
 
-import MapView, { Marker, Polyline } from 'react-native-maps';
+import OsmMapView from './OsmMapView';
 
 import useRunTracker from '../hooks/useRunTracker';
 
@@ -55,8 +55,6 @@ export default function RunningView({ onSessionChange }) {
     reset,
   } = useRunTracker();
 
-  const mapRef = useRef(null);
-
   const [saving, setSaving] = useState(false);
 
   // Prévenir MainScreen pour afficher/masquer la navigation
@@ -67,20 +65,6 @@ export default function RunningView({ onSessionChange }) {
   useEffect(() => {
     return () => onSessionChange?.(false);
   }, [onSessionChange]);
-
-  // La carte suit la position GPS
-  useEffect(() => {
-    if (!position || !mapRef.current) return;
-
-    mapRef.current.animateToRegion(
-        {
-          ...position,
-          latitudeDelta: 0.004,
-          longitudeDelta: 0.004,
-        },
-        500
-    );
-  }, [position]);
 
   // Empêcher la mise en veille pendant le run
   useEffect(() => {
@@ -208,29 +192,12 @@ export default function RunningView({ onSessionChange }) {
   return (
       <View style={StyleSheet.absoluteFill}>
 
-        <MapView
-            ref={mapRef}
-            style={StyleSheet.absoluteFill}
-            initialRegion={{
-              ...(position ?? VENICE),
-              latitudeDelta: 0.004,
-              longitudeDelta: 0.004,
-            }}
-            showsMyLocationButton={false}
-            toolbarEnabled={false}
-        >
-          {position && (
-              <Marker coordinate={position} />
-          )}
-
-          {path.length > 1 && (
-              <Polyline
-                  coordinates={path}
-                  strokeWidth={6}
-                  strokeColor={BLUE}
-              />
-          )}
-        </MapView>
+        <OsmMapView
+            position={position}
+            path={path}
+            initialCenter={VENICE}
+            lineColor={BLUE}
+        />
 
         {/* AVANT LA SESSION */}
         {!inSession && (
@@ -389,6 +356,7 @@ const styles = StyleSheet.create({
     left: 25,
     right: 25,
     bottom: 130,
+    zIndex: 10,
   },
 
   primaryButton: {
@@ -418,6 +386,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     paddingVertical: 18,
     alignItems: 'center',
+    zIndex: 10,
     ...shadow,
   },
 
@@ -440,6 +409,7 @@ const styles = StyleSheet.create({
     bottom: 40,
     flexDirection: 'row',
     gap: 12,
+    zIndex: 10,
   },
 
   control: {
