@@ -8,9 +8,11 @@ import FloatingBackButton from '../components/FloatingBackButton';
 import FormError from '../components/FormError';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
+import { useLanguage } from '../context/LanguageContext';
 import useAsyncAction from '../hooks/useAsyncAction';
 
 export default function ChangePasswordScreen({ navigation }) {
+  const { t } = useLanguage();
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
@@ -19,7 +21,7 @@ export default function ChangePasswordScreen({ navigation }) {
   const submit = () =>
     run(async () => {
       const message = await authUseCases.changePassword.execute({ currentPassword, newPassword, confirmation });
-      Alert.alert('Succès', message);
+      Alert.alert(t('auth.success'), message);
       navigation.goBack();
     });
 
@@ -29,15 +31,15 @@ export default function ChangePasswordScreen({ navigation }) {
       <FloatingBackButton onPress={() => navigation.goBack()} />
 
       <View style={AuthStyles.form}>
-        <Text style={AuthStyles.title}>Mot de passe</Text>
-        <Text style={AuthStyles.subtitle}>Modifie ton mot de passe</Text>
+        <Text style={AuthStyles.title}>{t('auth.changePasswordTitle')}</Text>
+        <Text style={AuthStyles.subtitle}>{t('auth.changePasswordSubtitle')}</Text>
 
-        <FormField label="Mot de passe actuel" placeholder="Mot de passe actuel" secureTextEntry autoCapitalize="none" value={currentPassword} onChangeText={setCurrentPassword} />
-        <FormField label="Nouveau mot de passe" placeholder="Nouveau mot de passe" secureTextEntry autoCapitalize="none" value={newPassword} onChangeText={setNewPassword} />
-        <FormField label="Confirmation" placeholder="Confirmer le mot de passe" secureTextEntry autoCapitalize="none" value={confirmation} onChangeText={setConfirmation} />
+        <FormField label={t('auth.currentPassword')} placeholder={t('auth.currentPasswordPlaceholder')} secureTextEntry autoCapitalize="none" value={currentPassword} onChangeText={setCurrentPassword} />
+        <FormField label={t('auth.newPassword')} placeholder={t('auth.newPasswordPlaceholder')} secureTextEntry autoCapitalize="none" value={newPassword} onChangeText={setNewPassword} />
+        <FormField label={t('auth.confirmation')} placeholder={t('auth.confirmPasswordPlaceholder')} secureTextEntry autoCapitalize="none" value={confirmation} onChangeText={setConfirmation} />
 
         <FormError message={error} />
-        <SubmitButton title="Enregistrer" loading={loading} onPress={submit} />
+        <SubmitButton title={t('auth.save')} loading={loading} onPress={submit} />
       </View>
     </View>
   );

@@ -15,9 +15,11 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { runUseCases } from '../../di/container';
 import { useUnit } from '../context/UnitContext';
+import { useLanguage } from '../context/LanguageContext';
 import OsmMapView from './OsmMapView';
 
 function FullScreenReplayModal({ visible, points, onClose, runTitle }) {
+  const { t } = useLanguage();
   const [replayIndex, setReplayIndex] = useState(0);
 
   useEffect(() => {
@@ -60,14 +62,14 @@ function FullScreenReplayModal({ visible, points, onClose, runTitle }) {
               activeOpacity={0.8}
           >
             <Ionicons name="close" size={24} color="#7A2175" />
-            <Text style={styles.fullScreenCloseText}>Fermer</Text>
+            <Text style={styles.fullScreenCloseText}>{t('history.close')}</Text>
           </TouchableOpacity>
 
           {/* Badge d'informations en bas */}
           <View style={styles.replayBadge}>
             <Text style={styles.replayBadgeTitle}>{runTitle}</Text>
             <Text style={styles.replayBadgeSub}>
-              Point GPS {replayIndex + 1} / {points.length}
+              {t('history.pointGps')} {replayIndex + 1} / {points.length}
             </Text>
           </View>
         </View>
@@ -77,6 +79,7 @@ function FullScreenReplayModal({ visible, points, onClose, runTitle }) {
 
 function RunCard({ run, index, totalCount, onDelete, deleting }) {
   const { formatDistance, formatSpeed } = useUnit();
+  const { t } = useLanguage();
 
   const [flipped, setFlipped] = useState(false);
   const [points, setPoints] = useState([]);
@@ -111,7 +114,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
         setPoints(details.points || []);
       } catch (error) {
         console.error('Erreur chargement points du run :', error);
-        Alert.alert('Erreur', 'Impossible de charger le tracé de la course.');
+        Alert.alert(t('common.error'), 'Impossible de charger le tracé de la course.');
       } finally {
         setLoadingPoints(false);
       }
@@ -134,10 +137,10 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
 
   // Formatage de la date
   const formatDate = (dateValue) => {
-    if (!dateValue) return 'Date inconnue';
+    if (!dateValue) return t('history.unknownDate');
     const date = new Date(dateValue);
     if (Number.isNaN(date.getTime())) {
-      return 'Date inconnue';
+      return t('history.unknownDate');
     }
     return date.toLocaleDateString('fr-FR', {
       day: '2-digit',
@@ -146,7 +149,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
     });
   };
 
-  const runName = `Course ${totalCount - index}`;
+  const runName = `${t('history.runNumber')} ${totalCount - index}`;
 
   return (
       <View style={styles.cardContainer}>
@@ -180,7 +183,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
                 {loadingPoints ? (
                     <ActivityIndicator size="small" color="#7A2175" />
                 ) : (
-                    <Text style={styles.viewButtonText}>Voir le run</Text>
+                    <Text style={styles.viewButtonText}>{t('history.viewRun')}</Text>
                 )}
               </TouchableOpacity>
 
@@ -204,17 +207,17 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
 
           <View style={styles.statsRow}>
             <View style={styles.stat}>
-              <Text style={styles.label}>Temps</Text>
+              <Text style={styles.label}>{t('history.time')}</Text>
               <Text style={styles.value}>{formatDuration(run.durationS)}</Text>
             </View>
 
             <View style={styles.stat}>
-              <Text style={styles.label}>Distance</Text>
+              <Text style={styles.label}>{t('history.distance')}</Text>
               <Text style={styles.value}>{formatDistance(run.distanceM)}</Text>
             </View>
 
             <View style={styles.stat}>
-              <Text style={styles.label}>Vitesse moyenne</Text>
+              <Text style={styles.label}>{t('history.avgSpeed')}</Text>
               <Text style={styles.value}>
                 {formatSpeed(run.distanceM, run.durationS)}
               </Text>
@@ -237,13 +240,13 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
             ]}
         >
           <View style={styles.mapCardHeader}>
-            <Text style={styles.runTitle}>Tracé du parcours</Text>
+            <Text style={styles.runTitle}>{t('history.replayTitle')}</Text>
             <TouchableOpacity
                 style={styles.closeButton}
                 onPress={handleToggleView}
                 activeOpacity={0.8}
             >
-              <Text style={styles.closeButtonText}>Retour</Text>
+              <Text style={styles.closeButtonText}>{t('history.return')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -262,7 +265,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
               activeOpacity={0.8}
           >
             <Ionicons name="play" size={18} color="#FFF" style={{ marginRight: 6 }} />
-            <Text style={styles.playButtonText}>Rejouer le parcours en plein écran</Text>
+            <Text style={styles.playButtonText}>{t('history.replay')}</Text>
           </TouchableOpacity>
         </Animated.View>
 
@@ -278,6 +281,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
 }
 
 export default function HistoryView() {
+  const { t } = useLanguage();
   const [runs, setRuns] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
@@ -301,7 +305,7 @@ export default function HistoryView() {
       console.error('Erreur récupération historique :', error);
 
       Alert.alert(
-          'Erreur',
+          t('common.error'),
           error?.message || 'Impossible de charger les courses.'
       );
     } finally {
@@ -316,20 +320,20 @@ export default function HistoryView() {
   // Suppression d'une course
   const handleDelete = (run) => {
     if (!run.id) {
-      Alert.alert('Erreur', 'Identifiant de course introuvable.');
+      Alert.alert(t('common.error'), 'Identifiant de course introuvable.');
       return;
     }
 
     Alert.alert(
-        'Supprimer la course',
-        'Veux-tu vraiment supprimer cette course ? Cette action est définitive.',
+        t('history.deleteTitle'),
+        t('history.deleteMessage'),
         [
           {
-            text: 'Annuler',
+            text: t('history.cancel'),
             style: 'cancel',
           },
           {
-            text: 'Supprimer',
+            text: t('history.deleteAction'),
             style: 'destructive',
             onPress: async () => {
               try {
@@ -345,7 +349,7 @@ export default function HistoryView() {
                 console.error('Erreur suppression course :', error);
 
                 Alert.alert(
-                    'Erreur',
+                    t('common.error'),
                     error?.message || 'Impossible de supprimer cette course.'
                 );
               } finally {
@@ -360,24 +364,24 @@ export default function HistoryView() {
   return (
       <View style={styles.container}>
         <Text style={styles.title}>
-          Historique des courses
+          {t('history.title')}
         </Text>
 
         {loading ? (
             <View style={styles.center}>
               <ActivityIndicator size="large" color="#7A2175" />
               <Text style={styles.loadingText}>
-                Chargement des courses...
+                {t('history.loading')}
               </Text>
             </View>
         ) : runs.length === 0 ? (
             <View style={styles.center}>
               <Text style={styles.emptyTitle}>
-                Aucune course pour le moment
+                {t('history.noRuns')}
               </Text>
 
               <Text style={styles.emptyText}>
-                Tes courses enregistrées apparaîtront ici.
+                {t('history.noRunsDesc')}
               </Text>
             </View>
         ) : (

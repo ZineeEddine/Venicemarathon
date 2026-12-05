@@ -7,9 +7,11 @@ import AuthStyles from '../../styles/AuthStyles';
 import FormError from '../components/FormError';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
+import { useLanguage } from '../context/LanguageContext';
 import useAsyncAction from '../hooks/useAsyncAction';
 
 export default function RegisterScreen({ navigation }) {
+  const { t } = useLanguage();
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -18,7 +20,7 @@ export default function RegisterScreen({ navigation }) {
   const submit = () =>
     run(async () => {
       const user = await authUseCases.register.execute({ email, password, displayName });
-      Alert.alert('Compte créé', 'Tu peux maintenant te connecter.');
+      Alert.alert(t('auth.accountCreatedTitle'), t('auth.accountCreatedMessage'));
       navigation.popTo('Login', { email: user.email });
     });
 
@@ -27,28 +29,28 @@ export default function RegisterScreen({ navigation }) {
       <StatusBar style="dark" />
 
       <View style={AuthStyles.form}>
-        <Text style={AuthStyles.title}>Créer un compte</Text>
-        <Text style={AuthStyles.subtitle}>Rejoignez Venice Marathon !</Text>
+        <Text style={AuthStyles.title}>{t('auth.registerTitle')}</Text>
+        <Text style={AuthStyles.subtitle}>{t('auth.registerSubtitle')}</Text>
 
         <FormField
-          label="Nom complet"
-          placeholder="Votre nom complet"
+          label={t('auth.fullName')}
+          placeholder={t('auth.fullNamePlaceholder')}
           autoCapitalize="words"
           maxLength={50}
           value={displayName}
           onChangeText={setDisplayName}
         />
         <FormField
-          label="Email"
-          placeholder="Votre adresse email"
+          label={t('auth.email')}
+          placeholder={t('auth.emailPlaceholder')}
           keyboardType="email-address"
           autoCapitalize="none"
           value={email}
           onChangeText={setEmail}
         />
         <FormField
-          label="Mot de passe"
-          placeholder="8 caractères, 1 lettre, 1 chiffre"
+          label={t('auth.password')}
+          placeholder={t('auth.registerPasswordPlaceholder')}
           secureTextEntry
           autoCapitalize="none"
           value={password}
@@ -56,10 +58,10 @@ export default function RegisterScreen({ navigation }) {
         />
 
         <FormError message={error} />
-        <SubmitButton title="Créer mon compte" loading={loading} onPress={submit} />
+        <SubmitButton title={t('auth.registerButton')} loading={loading} onPress={submit} />
 
         <TouchableOpacity style={AuthStyles.secondaryButton} onPress={() => navigation.popTo('Login')}>
-          <Text style={AuthStyles.secondaryButtonText}>Déjà un compte ? Se connecter</Text>
+          <Text style={AuthStyles.secondaryButtonText}>{t('auth.hasAccount')}</Text>
         </TouchableOpacity>
       </View>
     </View>

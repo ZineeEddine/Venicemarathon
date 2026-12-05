@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import FloatingBackButton from '../components/FloatingBackButton';
+import { useLanguage } from '../context/LanguageContext';
 
 const LANGUAGES = [
   { code: 'fr', flag: '🇫🇷', label: 'Français' },
@@ -14,11 +15,13 @@ const LANGUAGES = [
 ];
 
 export default function LanguageScreen({ navigation }) {
-  const [selected, setSelected] = useState('fr');
+  const { locale, setLocale } = useLanguage();
+  const [selected, setSelected] = useState(locale);
 
-  const current = LANGUAGES.find((l) => l.code === selected);
+  const current = LANGUAGES.find((l) => l.code === selected) || LANGUAGES[0];
 
   const save = () => {
+    setLocale(selected);
     console.log('Langue sauvegardée :', selected);
     navigation.goBack();
   };

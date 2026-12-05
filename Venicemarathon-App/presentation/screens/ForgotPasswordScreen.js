@@ -8,16 +8,18 @@ import FloatingBackButton from '../components/FloatingBackButton';
 import FormError from '../components/FormError';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
+import { useLanguage } from '../context/LanguageContext';
 import useAsyncAction from '../hooks/useAsyncAction';
 
 export default function ForgotPasswordScreen({ navigation }) {
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const { loading, error, run } = useAsyncAction();
 
   const submit = () =>
     run(async () => {
       const message = await authUseCases.forgotPassword.execute({ email });
-      Alert.alert('Demande envoyée', message);
+      Alert.alert(t('auth.requestSent'), message);
       navigation.navigate('ResetPassword');
     });
 
@@ -27,12 +29,12 @@ export default function ForgotPasswordScreen({ navigation }) {
       <FloatingBackButton onPress={() => navigation.goBack()} />
 
       <View style={AuthStyles.form}>
-        <Text style={AuthStyles.title}>Mot de passe oublié</Text>
-        <Text style={AuthStyles.subtitle}>Reçois un code de réinitialisation</Text>
+        <Text style={AuthStyles.title}>{t('auth.forgotTitle')}</Text>
+        <Text style={AuthStyles.subtitle}>{t('auth.forgotSubtitle')}</Text>
 
         <FormField
-          label="Email"
-          placeholder="Votre adresse email"
+          label={t('auth.email')}
+          placeholder={t('auth.emailPlaceholder')}
           keyboardType="email-address"
           autoCapitalize="none"
           value={email}
@@ -40,10 +42,10 @@ export default function ForgotPasswordScreen({ navigation }) {
         />
 
         <FormError message={error} />
-        <SubmitButton title="Envoyer" loading={loading} onPress={submit} />
+        <SubmitButton title={t('auth.send')} loading={loading} onPress={submit} />
 
         <TouchableOpacity style={AuthStyles.secondaryButton} onPress={() => navigation.navigate('ResetPassword')}>
-          <Text style={AuthStyles.secondaryButtonText}>J'ai déjà un code</Text>
+          <Text style={AuthStyles.secondaryButtonText}>{t('auth.hasCode')}</Text>
         </TouchableOpacity>
       </View>
     </View>

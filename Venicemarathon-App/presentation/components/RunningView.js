@@ -21,6 +21,7 @@ import OsmMapView from './OsmMapView';
 import useRunTracker from '../hooks/useRunTracker';
 import { useMarker } from '../context/MarkerContext';
 import { useUnit } from '../context/UnitContext';
+import { useLanguage } from '../context/LanguageContext';
 import { markerXml } from '../markers/markerXml';
 
 const BLUE = '#7A2175';
@@ -52,6 +53,7 @@ export default function RunningView({ onSessionChange }) {
 
   const { selectedMarker } = useMarker();
   const { formatDistance } = useUnit();
+  const { t } = useLanguage();
   const customMarkerXml = selectedMarker && markerXml[selectedMarker] ? markerXml[selectedMarker] : null;
 
   const [saving, setSaving] = useState(false);
@@ -126,7 +128,7 @@ export default function RunningView({ onSessionChange }) {
       console.log('Run enregistré avec succès :', savedRun);
 
       Alert.alert(
-          'Run enregistré',
+          t('running.savedTitle'),
           `Distance : ${formatDistance(distance)}\nDurée : ${formatTime(elapsedMs)}`,
           [
             {
@@ -140,8 +142,8 @@ export default function RunningView({ onSessionChange }) {
       console.error('Erreur API POST /runs :', error);
 
       Alert.alert(
-          'Erreur de sauvegarde',
-          error?.message || 'Impossible d’enregistrer ton run. Réessaie.'
+          t('running.saveError'),
+          error?.message || t('running.saveErrorMessage')
       );
 
     } finally {
@@ -166,19 +168,18 @@ export default function RunningView({ onSessionChange }) {
         <View style={styles.center}>
           <View style={styles.card}>
             <Text style={styles.cardTitle}>
-              Localisation nécessaire
+              {t('running.permissionTitle')}
             </Text>
 
             <Text style={styles.cardText}>
-              Autorise l'accès à ta position et vérifie que le GPS
-              est activé pour afficher la carte et suivre ton run.
+              {t('running.permissionDesc')}
             </Text>
 
             <TouchableOpacity
                 style={styles.primaryButton}
                 onPress={requestPermission}
             >
-              <Text style={styles.primaryText}>Autoriser</Text>
+              <Text style={styles.primaryText}>{t('running.allow')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -186,7 +187,7 @@ export default function RunningView({ onSessionChange }) {
                 onPress={() => Linking.openSettings()}
             >
               <Text style={styles.linkText}>
-                Ouvrir les réglages
+                {t('running.openSettings')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -224,8 +225,8 @@ export default function RunningView({ onSessionChange }) {
               >
                 <Text style={styles.primaryText}>
                   {position
-                      ? 'Commencer un run'
-                      : 'Recherche du signal GPS…'}
+                      ? t('running.startRun')
+                      : t('running.searchGps')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -253,7 +254,7 @@ export default function RunningView({ onSessionChange }) {
                         onPress={stop}
                     >
                       <Text style={styles.primaryText}>
-                        Stop
+                        {t('running.stop')}
                       </Text>
                     </TouchableOpacity>
                 ) : (
@@ -263,7 +264,7 @@ export default function RunningView({ onSessionChange }) {
                         disabled={saving}
                     >
                       <Text style={styles.primaryText}>
-                        {status === 'paused' ? 'Reprendre' : 'Start'}
+                        {status === 'paused' ? t('running.resume') : t('running.start')}
                       </Text>
                     </TouchableOpacity>
                 )}
@@ -279,7 +280,7 @@ export default function RunningView({ onSessionChange }) {
                     disabled={!canReset || saving}
                 >
                   <Text style={styles.resetText}>
-                    Reset
+                    {t('running.reset')}
                   </Text>
                 </TouchableOpacity>
 
@@ -300,7 +301,7 @@ export default function RunningView({ onSessionChange }) {
                       />
                   ) : (
                       <Text style={styles.primaryText}>
-                        Save
+                        {t('running.save')}
                       </Text>
                   )}
                 </TouchableOpacity>

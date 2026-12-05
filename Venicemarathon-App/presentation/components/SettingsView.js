@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { MARKERS } from '../markers';
 import { useMarker } from '../context/MarkerContext';
 import { useUnit } from '../context/UnitContext';
+import { useLanguage } from '../context/LanguageContext';
 import BottomSheet from './BottomSheet';
 
 const UNITS = [
@@ -15,6 +16,7 @@ const UNITS = [
 export default function SettingsView({ onLanguage, onPassword, onLogout }) {
   const { selectedMarker, setSelectedMarker } = useMarker();
   const { unit: currentUnit, setUnit: setCurrentUnit } = useUnit();
+  const { t } = useLanguage();
 
   const [unit, setUnit] = useState(currentUnit);
   const [marker, setMarker] = useState(selectedMarker || 'default');
@@ -29,11 +31,11 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
   }, [currentUnit]);
 
   const items = [
-    { id: 'language', label: 'Changer de langue', icon: 'language-outline', onPress: onLanguage },
-    { id: 'password', label: 'Changer de mot de passe', icon: 'lock-closed-outline', onPress: onPassword },
-    { id: 'marker', label: 'Changer de marqueur', icon: 'navigate-outline', onPress: () => setSheet('marker') },
-    { id: 'distance', label: "Changer d'unité de distance", icon: 'speedometer-outline', onPress: () => setSheet('unit') },
-    { id: 'logout', label: 'Se déconnecter', icon: 'log-out-outline', onPress: onLogout, danger: true },
+    { id: 'language', label: t('settings.changeLanguage'), icon: 'language-outline', onPress: onLanguage },
+    { id: 'password', label: t('settings.changePassword'), icon: 'lock-closed-outline', onPress: onPassword },
+    { id: 'marker', label: t('settings.changeMarker'), icon: 'navigate-outline', onPress: () => setSheet('marker') },
+    { id: 'distance', label: t('settings.changeUnit'), icon: 'speedometer-outline', onPress: () => setSheet('unit') },
+    { id: 'logout', label: t('settings.logout'), icon: 'log-out-outline', onPress: onLogout, danger: true },
   ];
 
   const saveUnit = () => {
@@ -50,7 +52,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Paramètres</Text>
+      <Text style={styles.title}>{t('settings.title')}</Text>
 
       {items.map((item) => (
         <TouchableOpacity
@@ -74,7 +76,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
       {/* Layer unité */}
       <BottomSheet
         visible={sheet === 'unit'}
-        title="Unité de distance"
+        title={t('settings.unitTitle')}
         onClose={() => setSheet(null)}
         onSave={saveUnit}
       >
@@ -96,7 +98,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
       {/* Layer marqueur */}
       <BottomSheet
         visible={sheet === 'marker'}
-        title="Choisir un marqueur"
+        title={t('settings.markerTitle')}
         onClose={() => setSheet(null)}
         onSave={saveMarker}
       >

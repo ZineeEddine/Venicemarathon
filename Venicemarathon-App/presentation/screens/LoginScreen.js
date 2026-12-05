@@ -7,10 +7,12 @@ import FormError from '../components/FormError';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import useAsyncAction from '../hooks/useAsyncAction';
 
 export default function LoginScreen({ navigation, route }) {
   const { login } = useAuth();
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { loading, error, run } = useAsyncAction();
@@ -28,21 +30,21 @@ export default function LoginScreen({ navigation, route }) {
       <StatusBar style="dark" />
 
       <View style={AuthStyles.form}>
-        <Text style={AuthStyles.title}>Bienvenue sur</Text>
-        <Text style={AuthStyles.title}>Venice Marathon</Text>
-        <Text style={AuthStyles.subtitle}>Connectez-vous à votre compte</Text>
+        <Text style={AuthStyles.title}>{t('auth.welcome')}</Text>
+        <Text style={AuthStyles.title}>{t('auth.appTitle')}</Text>
+        <Text style={AuthStyles.subtitle}>{t('auth.loginSubtitle')}</Text>
 
         <FormField
-          label="Email"
-          placeholder="Votre adresse email"
+          label={t('auth.email')}
+          placeholder={t('auth.emailPlaceholder')}
           keyboardType="email-address"
           autoCapitalize="none"
           value={email}
           onChangeText={setEmail}
         />
         <FormField
-          label="Mot de passe"
-          placeholder="Votre mot de passe"
+          label={t('auth.password')}
+          placeholder={t('auth.passwordPlaceholder')}
           secureTextEntry
           autoCapitalize="none"
           value={password}
@@ -51,14 +53,14 @@ export default function LoginScreen({ navigation, route }) {
         />
 
         <FormError message={error} />
-        <SubmitButton title="Se connecter" loading={loading} onPress={submit} />
+        <SubmitButton title={t('auth.loginButton')} loading={loading} onPress={submit} />
 
         <TouchableOpacity style={AuthStyles.secondaryButton} onPress={() => navigation.navigate('ForgotPassword')}>
-          <Text style={AuthStyles.secondaryButtonText}>Mot de passe oublié ?</Text>
+          <Text style={AuthStyles.secondaryButtonText}>{t('auth.forgotPassword')}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={AuthStyles.secondaryButton} onPress={() => navigation.navigate('Register')}>
-          <Text style={AuthStyles.secondaryButtonText}>Créer un compte</Text>
+          <Text style={AuthStyles.secondaryButtonText}>{t('auth.createAccount')}</Text>
         </TouchableOpacity>
       </View>
     </View>
