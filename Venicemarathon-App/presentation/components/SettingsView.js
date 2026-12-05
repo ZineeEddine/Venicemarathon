@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { MARKERS } from '../markers';
+import { useMarker } from '../context/MarkerContext';
 import BottomSheet from './BottomSheet';
 
 const UNITS = [
@@ -11,9 +12,15 @@ const UNITS = [
 ];
 
 export default function SettingsView({ onLanguage, onPassword, onLogout }) {
+  const { selectedMarker, setSelectedMarker } = useMarker();
+
   const [unit, setUnit] = useState('km');
-  const [marker, setMarker] = useState('coliseum');
+  const [marker, setMarker] = useState(selectedMarker || 'default');
   const [sheet, setSheet] = useState(null); // null | 'unit' | 'marker'
+
+  useEffect(() => {
+    setMarker(selectedMarker || 'default');
+  }, [selectedMarker]);
 
   const items = [
     { id: 'language', label: 'Changer de langue', icon: 'language-outline', onPress: onLanguage },
@@ -30,6 +37,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
 
   const saveMarker = () => {
     console.log('Marqueur sauvegardé :', marker);
+    setSelectedMarker(marker === 'default' ? null : marker);
     setSheet(null);
   };
 
@@ -86,6 +94,28 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
         onSave={saveMarker}
       >
         <View style={styles.markers}>
+          {/* Marqueur Violet par Défaut */}
+          <TouchableOpacity
+            key="default"
+            activeOpacity={0.8}
+            onPress={() => setMarker('default')}
+            style={[
+              styles.markerOuter,
+              marker === 'default' && styles.markerSelected,
+            ]}
+          >
+            <View style={styles.defaultDot} />
+            {marker === 'default' && (
+              <Ionicons
+                name="checkmark-circle"
+                size={18}
+                color="#7A2175"
+                style={styles.markerCheck}
+              />
+            )}
+          </TouchableOpacity>
+
+          {/* Marqueurs Personnalisés */}
           {MARKERS.map((m) => {
             const MarkerIcon = m.Component;
             return (
@@ -148,22 +178,31 @@ const styles = StyleSheet.create({
 
   markers: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-start',
     alignItems: 'center',
     flexWrap: 'wrap',
-    gap: 10,
+    gap: 12,
   },
   markerOuter: {
     width: 58,
     height: 58,
     borderRadius: 16,
     borderWidth: 2,
-    borderColor: 'transparent',
+    borderColor: '#EEE',
     justifyContent: 'center',
     alignItems: 'center',
     position: 'relative',
+    backgroundColor: '#FAFAFA',
   },
   markerSelected: { borderColor: '#7A2175', backgroundColor: '#FDF4FC' },
+  defaultDot: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: '#7A2175',
+    borderWidth: 3,
+    borderColor: '#FFFFFF',
+  },
   markerCheck: {
     position: 'absolute',
     top: -7,

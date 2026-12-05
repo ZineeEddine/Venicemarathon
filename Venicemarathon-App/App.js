@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, View } from 'react-native';
 
 import { AuthProvider, useAuth } from './presentation/context/AuthContext';
+import { MarkerProvider } from './presentation/context/MarkerContext';
 
 import ChangePasswordScreen from './presentation/screens/ChangePasswordScreen';
 import ForgotPasswordScreen from './presentation/screens/ForgotPasswordScreen';
@@ -67,9 +68,11 @@ export default function App() {
 
     return (
         <AuthProvider>
-            <NavigationContainer>
-                <RootNavigator />
-            </NavigationContainer>
+            <MarkerProvider>
+                <NavigationContainer>
+                    <RootNavigator />
+                </NavigationContainer>
+            </MarkerProvider>
         </AuthProvider>
     );
 }

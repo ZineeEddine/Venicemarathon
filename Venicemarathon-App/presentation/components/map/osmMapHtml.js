@@ -9,11 +9,13 @@ export function buildOsmMapHtml({
   initialCenter = { latitude: 45.4408, longitude: 12.3155 },
   initialZoom = 17,
   lineColor = '#7A2175',
+  customMarkerXml = null,
 } = {}) {
   const safeLat = Number(initialCenter.latitude) || 45.4408;
   const safeLng = Number(initialCenter.longitude) || 12.3155;
   const safeZoom = Number(initialZoom) || 17;
   const safeColor = JSON.stringify(lineColor);
+  const safeMarkerXml = JSON.stringify(customMarkerXml);
 
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -74,6 +76,7 @@ export function buildOsmMapHtml({
   <script>
     (function () {
       var LINE_COLOR = ${safeColor};
+      var CUSTOM_MARKER_XML = ${safeMarkerXml};
       var TILE_PROVIDERS = [
         {
           url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -113,7 +116,6 @@ export function buildOsmMapHtml({
       var tileLayer = null;
 
       function attachTileProvider(index) {
-
         if (index >= TILE_PROVIDERS.length) return;
         if (tileLayer) {
           map.removeLayer(tileLayer);
@@ -140,24 +142,13 @@ export function buildOsmMapHtml({
       }
 
       attachTileProvider(0);
-      /*var box = document.createElement('div');
-      box.style.cssText = 'position:fixed;top:45%;left:10px;right:10px;margin-top:60px;z-index:9999;background:#fff;color:#000;padding:8px;font-size:12px;word-break:break-all';
-      document.body.appendChild(box);
 
-      function log(t) { box.appendChild(document.createElement('div')).textContent = t; }
-
-      log('en ligne : ' + navigator.onLine);
-
-      [
-        'https://tile.openstreetmap.org/0/0/0.png',
-        'https://a.basemaps.cartocdn.com/rastertiles/voyager/0/0/0.png'
-      ].forEach(function (u) {
-        fetch(u)
-          .then(function (r) { log(r.status + ' ' + u); })
-          .catch(function (e) { log('ECHEC ' + e.message + ' ' + u); });
-      });*/
-
-      var runnerIcon = L.divIcon({
+      var runnerIcon = CUSTOM_MARKER_XML ? L.divIcon({
+        className: 'runner-marker-wrap',
+        html: '<div style="width:42px;height:42px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0px 3px 6px rgba(0,0,0,0.35));">' + CUSTOM_MARKER_XML + '</div>',
+        iconSize: [42, 42],
+        iconAnchor: [21, 21]
+      }) : L.divIcon({
         className: 'runner-marker-wrap',
         html: '<div class="runner-marker"><div class="runner-marker-halo"></div><div class="runner-marker-dot"></div></div>',
         iconSize: [24, 24],

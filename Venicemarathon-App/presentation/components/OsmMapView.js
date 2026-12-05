@@ -16,6 +16,7 @@ export default function OsmMapView({
   initialCenter = DEFAULT_CENTER,
   initialZoom = 17,
   lineColor = '#7A2175',
+  customMarkerXml = null,
   style,
 }) {
   const webViewRef = useRef(null);
@@ -30,8 +31,9 @@ export default function OsmMapView({
         initialCenter: mountCenterRef.current,
         initialZoom,
         lineColor,
+        customMarkerXml,
       }),
-    [initialZoom, lineColor]
+    [initialZoom, lineColor, customMarkerXml]
   );
 
   const source = useMemo(() => ({ html }), [html]);

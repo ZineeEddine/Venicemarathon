@@ -1,4 +1,3 @@
-
 import { Alert } from 'react-native';
 import { runUseCases } from '../../di/container';
 
@@ -19,8 +18,9 @@ import {
 } from 'react-native';
 
 import OsmMapView from './OsmMapView';
-
 import useRunTracker from '../hooks/useRunTracker';
+import { useMarker } from '../context/MarkerContext';
+import { markerXml } from '../markers/markerXml';
 
 const BLUE = '#7A2175';
 const VENICE = { latitude: 45.4408, longitude: 12.3155 };
@@ -54,6 +54,9 @@ export default function RunningView({ onSessionChange }) {
     stop,
     reset,
   } = useRunTracker();
+
+  const { selectedMarker } = useMarker();
+  const customMarkerXml = selectedMarker && markerXml[selectedMarker] ? markerXml[selectedMarker] : null;
 
   const [saving, setSaving] = useState(false);
 
@@ -209,6 +212,7 @@ export default function RunningView({ onSessionChange }) {
             path={path}
             initialCenter={VENICE}
             lineColor={BLUE}
+            customMarkerXml={customMarkerXml}
         />
 
         {/* AVANT LA SESSION */}
