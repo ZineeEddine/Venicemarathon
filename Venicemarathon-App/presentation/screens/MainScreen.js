@@ -48,6 +48,7 @@ export default function MainScreen({ navigation }) {
                 <SettingsView
                     onLanguage={() => navigation.navigate('Language')}
                     onPassword={() => navigation.navigate('ChangePassword')}
+                    onPrivacyPolicy={() => navigation.navigate('PrivacyPolicy')}
                     onLogout={confirmLogout}
                 />
             )}

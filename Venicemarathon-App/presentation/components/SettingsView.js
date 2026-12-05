@@ -15,7 +15,7 @@ const UNITS = [
   { code: 'mi', label: 'Miles (mi)' },
 ];
 
-export default function SettingsView({ onLanguage, onPassword, onLogout }) {
+export default function SettingsView({ onLanguage, onPassword, onPrivacyPolicy, onLogout }) {
   const { selectedMarker, setSelectedMarker } = useMarker();
   const { unit: currentUnit, setUnit: setCurrentUnit } = useUnit();
   const { t } = useLanguage();
@@ -38,6 +38,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
     { id: 'password', label: t('settings.changePassword'), icon: 'lock-closed-outline', onPress: onPassword },
     { id: 'marker', label: t('settings.changeMarker'), icon: 'navigate-outline', onPress: () => setSheet('marker') },
     { id: 'distance', label: t('settings.changeUnit'), icon: 'speedometer-outline', onPress: () => setSheet('unit') },
+    { id: 'privacy', label: t('settings.privacyPolicy'), icon: 'shield-checkmark-outline', onPress: onPrivacyPolicy },
     { id: 'logout', label: t('settings.logout'), icon: 'log-out-outline', onPress: onLogout, danger: true },
   ];
 
