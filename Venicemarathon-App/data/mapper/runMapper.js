@@ -16,6 +16,14 @@ export const toRun = (dto) => createRun({
 
 export const toRunFromResponse = (response) => toRun(response.run);
 
+export const toRunDetails = (response) => ({
+  run: toRun(response.run),
+  points: (response.points ?? []).map(p => ({
+    latitude: p.latitude,
+    longitude: p.longitude,
+  })),
+});
+
 export const toRunList = (response) => ({
   runs: response.runs.map(toRun),
   limit: response.limit,

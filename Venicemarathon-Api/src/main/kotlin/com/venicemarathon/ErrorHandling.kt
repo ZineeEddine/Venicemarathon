@@ -14,7 +14,8 @@ fun Application.configureErrorHandling() {
         exception<ApiException> { call, cause ->
             call.respond(HttpStatusCode.fromValue(cause.status), cause.toResponse())
         }
-        exception<BadRequestException> { call, _ ->
+        exception<BadRequestException> { call, cause ->
+            call.application.log.warn("Requête invalide: ${cause.message}", cause)
             call.respond(HttpStatusCode.BadRequest, ErrorResponse("BAD_REQUEST", "Corps de requête invalide"))
         }
         exception<Throwable> { call, cause ->

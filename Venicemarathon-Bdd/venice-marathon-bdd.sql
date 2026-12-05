@@ -155,6 +155,4 @@ ALTER TABLE runs DROP CONSTRAINT runs_status_chk;
 ALTER TABLE runs ADD CONSTRAINT runs_status_chk CHECK (status = 'completed');
 ALTER TABLE runs ALTER COLUMN status SET DEFAULT 'completed';
 
-DROP TABLE IF EXISTS run_points;
-
 COMMIT;

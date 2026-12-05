@@ -98,13 +98,25 @@ export default function RunningView({ onSessionChange }) {
       );
 
       // Construction des données de la requête
+      const validPoints = (path || []).filter(
+        (p) => p && typeof p.latitude === 'number' && typeof p.longitude === 'number' && !isNaN(p.latitude) && !isNaN(p.longitude)
+      );
+
+      const formattedPoints = validPoints.map((p, index) => ({
+        seq: index,
+        latitude: Number(p.latitude),
+        longitude: Number(p.longitude),
+        recordedAt: p.recordedAt ? new Date(p.recordedAt).toISOString() : startedAt.toISOString(),
+      }));
+
       const request = {
         title: null,
         startedAt: startedAt.toISOString(),
         endedAt: endedAt.toISOString(),
-        distanceM: Math.round(distance),
-        durationS: Math.floor(elapsedMs / 1000),
+        distanceM: Math.max(0, Math.round(distance)),
+        durationS: Math.max(0, Math.floor(elapsedMs / 1000)),
         caloriesKcal: null,
+        points: formattedPoints,
       };
 
       console.log('POST /runs - Payload :', request);

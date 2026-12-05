@@ -5,6 +5,7 @@ export const createRunRequest = ({
   distanceM,
   durationS,
   caloriesKcal = null,
+  points = [],
 }) => ({
   title,
   startedAt,
@@ -12,4 +13,5 @@ export const createRunRequest = ({
   distanceM,
   durationS,
   caloriesKcal,
+  points,
 });

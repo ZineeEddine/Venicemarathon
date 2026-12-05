@@ -11,4 +11,5 @@ data class CreateRunCommand(
     val distanceM: Double,
     val durationS: Int,
     val caloriesKcal: Int?,
+    val points: List<RunPoint> = emptyList(),
 )

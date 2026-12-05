@@ -2,6 +2,7 @@ import RunRepository from '../../domain/repository/RunRepository';
 import { createRunRequest } from '../dto/request/CreateRunRequest';
 import {
   toRunFromResponse,
+  toRunDetails,
   toRunList,
 } from '../mapper/runMapper';
 
@@ -24,7 +25,7 @@ export default class RunRepositoryImpl extends RunRepository {
 
   async getById(id) {
     const response = await this.remote.getById(id);
-    return toRunFromResponse(response);
+    return toRunDetails(response);
   }
 
   async delete(id) {

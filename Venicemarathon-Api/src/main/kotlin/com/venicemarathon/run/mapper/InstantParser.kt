@@ -13,3 +13,9 @@ fun String.toInstant(field: String): Instant = try {
 } catch (e: java.time.format.DateTimeParseException) {
     throw ValidationException(listOf(FieldError(field, "Date ISO-8601 attendue")))
 }
+
+fun String?.toInstantOrNull(): Instant? = if (this.isNullOrBlank()) null else try {
+    OffsetDateTime.parse(this).toInstant().truncatedTo(ChronoUnit.MICROS)
+} catch (e: Exception) {
+    null
+}

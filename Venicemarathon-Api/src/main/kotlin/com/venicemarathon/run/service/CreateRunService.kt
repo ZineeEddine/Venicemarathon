@@ -3,6 +3,7 @@ package com.venicemarathon.run.service
 import com.venicemarathon.run.domain.CreateRunCommand
 import com.venicemarathon.run.domain.Run
 import com.venicemarathon.run.domain.RunStatus
+import com.venicemarathon.run.repository.RunPointRepository
 import com.venicemarathon.run.repository.RunRepository
 import com.venicemarathon.run.validator.CreateRunValidator
 import java.math.BigDecimal
@@ -11,12 +12,18 @@ import java.time.Clock
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 
-class CreateRunService(private val runs: RunRepository, private val clock: Clock) {
+class CreateRunService(
+    private val runs: RunRepository,
+    private val runPoints: RunPointRepository? = null,
+    private val clock: Clock = Clock.systemUTC(),
+) {
+    constructor(runs: RunRepository, clock: Clock) : this(runs, null, clock)
+
     suspend fun create(command: CreateRunCommand): Run {
         val now = clock.instant().truncatedTo(ChronoUnit.MICROS)
         CreateRunValidator.validate(command, now)
 
-        return runs.create(
+        val run = runs.create(
             Run(
                 id = UUID.randomUUID(),
                 userId = command.userId,
@@ -32,6 +39,12 @@ class CreateRunService(private val runs: RunRepository, private val clock: Clock
                 updatedAt = now,
             ),
         )
+
+        if (command.points.isNotEmpty() && runPoints != null) {
+            runPoints.addAll(run.id, command.points)
+        }
+
+        return run
     }
 
     private fun Double.round(scale: Int) = BigDecimal.valueOf(this).setScale(scale, RoundingMode.HALF_UP).toDouble()
