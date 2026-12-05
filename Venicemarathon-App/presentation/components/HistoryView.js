@@ -4,6 +4,7 @@ import {
   ActivityIndicator,
   Alert,
   Animated,
+  Modal,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,13 +12,74 @@ import {
   View,
 } from 'react-native';
 
+import { Ionicons } from '@expo/vector-icons';
 import { runUseCases } from '../../di/container';
 import OsmMapView from './OsmMapView';
+
+function FullScreenReplayModal({ visible, points, onClose, runTitle }) {
+  const [replayIndex, setReplayIndex] = useState(0);
+
+  useEffect(() => {
+    if (!visible || !points || points.length === 0) {
+      setReplayIndex(0);
+      return;
+    }
+
+    setReplayIndex(0);
+    const interval = setInterval(() => {
+      setReplayIndex((prev) => {
+        if (prev >= points.length - 1) {
+          return 0; // Recommencer la boucle
+        }
+        return prev + 1;
+      });
+    }, 400);
+
+    return () => clearInterval(interval);
+  }, [visible, points]);
+
+  if (!visible) return null;
+
+  const currentPoints = points.slice(0, replayIndex + 1);
+  const currentPosition = points[replayIndex] || points[0] || null;
+
+  return (
+      <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+        <View style={styles.fullScreenContainer}>
+          <OsmMapView
+              position={currentPosition}
+              path={currentPoints}
+              style={StyleSheet.absoluteFill}
+          />
+
+          {/* Bouton fermer en haut à gauche */}
+          <TouchableOpacity
+              style={styles.fullScreenCloseButton}
+              onPress={onClose}
+              activeOpacity={0.8}
+          >
+            <Ionicons name="close" size={24} color="#7A2175" />
+            <Text style={styles.fullScreenCloseText}>Fermer</Text>
+          </TouchableOpacity>
+
+          {/* Badge d'informations en bas */}
+          <View style={styles.replayBadge}>
+            <Text style={styles.replayBadgeTitle}>{runTitle}</Text>
+            <Text style={styles.replayBadgeSub}>
+              Point GPS {replayIndex + 1} / {points.length}
+            </Text>
+          </View>
+        </View>
+      </Modal>
+  );
+}
 
 function RunCard({ run, index, totalCount, onDelete, deleting }) {
   const [flipped, setFlipped] = useState(false);
   const [points, setPoints] = useState([]);
   const [loadingPoints, setLoadingPoints] = useState(false);
+  const [showReplayModal, setShowReplayModal] = useState(false);
+
   const rotate = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -100,6 +162,8 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
     });
   };
 
+  const runName = `Course ${totalCount - index}`;
+
   return (
       <View style={styles.cardContainer}>
         {/* FACE AVANT */}
@@ -117,12 +181,8 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
         >
           <View style={styles.cardHeader}>
             <View style={styles.headerInfo}>
-              <Text style={styles.runTitle}>
-                Course {totalCount - index}
-              </Text>
-              <Text style={styles.date}>
-                {formatDate(run.startedAt)}
-              </Text>
+              <Text style={styles.runTitle}>{runName}</Text>
+              <Text style={styles.date}>{formatDate(run.startedAt)}</Text>
             </View>
 
             <View style={styles.headerActions}>
@@ -148,10 +208,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
                   activeOpacity={0.7}
               >
                 {deleting ? (
-                    <ActivityIndicator
-                        size="small"
-                        color="#D9534F"
-                    />
+                    <ActivityIndicator size="small" color="#D9534F" />
                 ) : (
                     <Text style={styles.deleteIcon}>🗑</Text>
                 )}
@@ -164,25 +221,18 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
           <View style={styles.statsRow}>
             <View style={styles.stat}>
               <Text style={styles.label}>Temps</Text>
-              <Text style={styles.value}>
-                {formatDuration(run.durationS)}
-              </Text>
+              <Text style={styles.value}>{formatDuration(run.durationS)}</Text>
             </View>
 
             <View style={styles.stat}>
               <Text style={styles.label}>Distance</Text>
-              <Text style={styles.value}>
-                {formatDistance(run.distanceM)}
-              </Text>
+              <Text style={styles.value}>{formatDistance(run.distanceM)}</Text>
             </View>
 
             <View style={styles.stat}>
               <Text style={styles.label}>Vitesse moyenne</Text>
               <Text style={styles.value}>
-                {calculateSpeed(
-                    run.distanceM,
-                    run.durationS
-                )}
+                {calculateSpeed(run.distanceM, run.durationS)}
               </Text>
             </View>
           </View>
@@ -209,7 +259,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
                 onPress={handleToggleView}
                 activeOpacity={0.8}
             >
-              <Text style={styles.closeButtonText}>Fermer</Text>
+              <Text style={styles.closeButtonText}>Retour</Text>
             </TouchableOpacity>
           </View>
 
@@ -220,7 +270,25 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
                 style={styles.mapView}
             />
           </View>
+
+          {/* BOUTON PLAY (REJOUER EN TEMPS RÉEL) EN DESSOUS DE LA CARTE */}
+          <TouchableOpacity
+              style={styles.playButton}
+              onPress={() => setShowReplayModal(true)}
+              activeOpacity={0.8}
+          >
+            <Ionicons name="play" size={18} color="#FFF" style={{ marginRight: 6 }} />
+            <Text style={styles.playButtonText}>Rejouer le parcours en plein écran</Text>
+          </TouchableOpacity>
         </Animated.View>
+
+        {/* MODAL PLEIN ÉCRAN POUR REJOUER EN TEMPS RÉEL */}
+        <FullScreenReplayModal
+            visible={showReplayModal}
+            points={points}
+            runTitle={runName}
+            onClose={() => setShowReplayModal(false)}
+        />
       </View>
   );
 }
@@ -370,7 +438,7 @@ const styles = StyleSheet.create({
 
   cardContainer: {
     marginBottom: 16,
-    height: 175,
+    height: 210,
   },
 
   card: {
@@ -390,7 +458,7 @@ const styles = StyleSheet.create({
   },
 
   backCard: {
-    height: 175,
+    height: 210,
   },
 
   cardHeader: {
@@ -481,30 +549,105 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 8,
   },
 
   closeButton: {
-    backgroundColor: '#7A2175',
+    backgroundColor: '#E8ECF2',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
   },
 
   closeButtonText: {
-    color: '#FFF',
+    color: '#333',
     fontSize: 12,
     fontWeight: 'bold',
   },
 
   mapContainer: {
-    height: 95,
+    height: 90,
     borderRadius: 12,
     overflow: 'hidden',
   },
 
   mapView: {
     flex: 1,
+  },
+
+  playButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#7A2175',
+    paddingVertical: 8,
+    borderRadius: 10,
+    marginTop: 10,
+  },
+
+  playButtonText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: 'bold',
+  },
+
+  fullScreenContainer: {
+    flex: 1,
+    backgroundColor: '#000',
+  },
+
+  fullScreenCloseButton: {
+    position: 'absolute',
+    top: 50,
+    left: 20,
+    zIndex: 100,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+  },
+
+  fullScreenCloseText: {
+    color: '#7A2175',
+    fontWeight: 'bold',
+    fontSize: 15,
+    marginLeft: 4,
+  },
+
+  replayBadge: {
+    position: 'absolute',
+    bottom: 40,
+    left: 20,
+    right: 20,
+    zIndex: 100,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    alignItems: 'center',
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+  },
+
+  replayBadgeTitle: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#7A2175',
+  },
+
+  replayBadgeSub: {
+    fontSize: 13,
+    color: '#666666',
+    marginTop: 4,
   },
 
   center: {
