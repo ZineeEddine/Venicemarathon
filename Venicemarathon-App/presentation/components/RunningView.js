@@ -22,6 +22,7 @@ import useRunTracker from '../hooks/useRunTracker';
 import { useMarker } from '../context/MarkerContext';
 import { useUnit } from '../context/UnitContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import { markerXml } from '../markers/markerXml';
 
 const BLUE = '#7A2175';
@@ -54,6 +55,7 @@ export default function RunningView({ onSessionChange }) {
   const { selectedMarker } = useMarker();
   const { formatDistance } = useUnit();
   const { t } = useLanguage();
+  const { colors } = useTheme();
   const customMarkerXml = selectedMarker && markerXml[selectedMarker] ? markerXml[selectedMarker] : null;
 
   const [saving, setSaving] = useState(false);
@@ -166,12 +168,12 @@ export default function RunningView({ onSessionChange }) {
   if (permission === 'denied') {
     return (
         <View style={styles.center}>
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>
+          <View style={[styles.card, { backgroundColor: colors.card }]}>
+            <Text style={[styles.cardTitle, { color: colors.primary }]}>
               {t('running.permissionTitle')}
             </Text>
 
-            <Text style={styles.cardText}>
+            <Text style={[styles.cardText, { color: colors.subText }]}>
               {t('running.permissionDesc')}
             </Text>
 
@@ -186,7 +188,7 @@ export default function RunningView({ onSessionChange }) {
                 style={styles.linkButton}
                 onPress={() => Linking.openSettings()}
             >
-              <Text style={styles.linkText}>
+              <Text style={[styles.linkText, { color: colors.primary }]}>
                 {t('running.openSettings')}
               </Text>
             </TouchableOpacity>
@@ -235,12 +237,12 @@ export default function RunningView({ onSessionChange }) {
         {/* PENDANT LA SESSION */}
         {inSession && (
             <>
-              <View style={styles.statsCard}>
+              <View style={[styles.statsCard, { backgroundColor: colors.card }]}>
                 <Text style={styles.chrono}>
                   {formatTime(elapsedMs)}
                 </Text>
 
-                <Text style={styles.distance}>
+                <Text style={[styles.distance, { color: colors.subText }]}>
                   {formatDistance(distance)}
                 </Text>
               </View>
@@ -274,12 +276,13 @@ export default function RunningView({ onSessionChange }) {
                     style={[
                       styles.control,
                       styles.reset,
+                      { backgroundColor: colors.card },
                       (!canReset || saving) && styles.disabled,
                     ]}
                     onPress={reset}
                     disabled={!canReset || saving}
                 >
-                  <Text style={styles.resetText}>
+                  <Text style={[styles.resetText, { color: colors.primary }]}>
                     {t('running.reset')}
                   </Text>
                 </TouchableOpacity>
@@ -334,7 +337,6 @@ const styles = StyleSheet.create({
   },
 
   card: {
-    backgroundColor: '#FFF',
     borderRadius: 20,
     padding: 25,
     ...shadow,
@@ -343,13 +345,11 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: BLUE,
     marginBottom: 10,
   },
 
   cardText: {
     fontSize: 14,
-    color: '#555',
     marginBottom: 20,
   },
 
@@ -359,7 +359,6 @@ const styles = StyleSheet.create({
   },
 
   linkText: {
-    color: BLUE,
     fontWeight: 'bold',
     fontSize: 15,
   },
@@ -395,7 +394,6 @@ const styles = StyleSheet.create({
     top: 60,
     left: 25,
     right: 25,
-    backgroundColor: '#FFF',
     borderRadius: 20,
     paddingVertical: 18,
     alignItems: 'center',
@@ -411,7 +409,6 @@ const styles = StyleSheet.create({
 
   distance: {
     fontSize: 18,
-    color: '#555',
     marginTop: 4,
   },
 
@@ -446,7 +443,6 @@ const styles = StyleSheet.create({
   },
 
   resetText: {
-    color: BLUE,
     fontSize: 16,
     fontWeight: 'bold',
   },

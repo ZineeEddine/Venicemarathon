@@ -6,13 +6,16 @@ import AuthStyles from '../../styles/AuthStyles';
 import FormError from '../components/FormError';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
+import FloatingThemeButton from '../components/FloatingThemeButton';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import useAsyncAction from '../hooks/useAsyncAction';
 
 export default function LoginScreen({ navigation, route }) {
   const { login } = useAuth();
   const { t } = useLanguage();
+  const { colors, isDark } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { loading, error, run } = useAsyncAction();
@@ -26,13 +29,14 @@ export default function LoginScreen({ navigation, route }) {
   const submit = () => run(() => login({ email, password }));
 
   return (
-    <View style={AuthStyles.container}>
-      <StatusBar style="dark" />
+    <View style={[AuthStyles.container, { backgroundColor: colors.background }]}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <FloatingThemeButton />
 
-      <View style={AuthStyles.form}>
-        <Text style={AuthStyles.title}>{t('auth.welcome')}</Text>
-        <Text style={AuthStyles.title}>{t('auth.appTitle')}</Text>
-        <Text style={AuthStyles.subtitle}>{t('auth.loginSubtitle')}</Text>
+      <View style={[AuthStyles.form, { backgroundColor: colors.card }]}>
+        <Text style={[AuthStyles.title, { color: colors.primary }]}>{t('auth.welcome')}</Text>
+        <Text style={[AuthStyles.title, { color: colors.primary }]}>{t('auth.appTitle')}</Text>
+        <Text style={[AuthStyles.subtitle, { color: colors.subText }]}>{t('auth.loginSubtitle')}</Text>
 
         <FormField
           label={t('auth.email')}
@@ -56,11 +60,11 @@ export default function LoginScreen({ navigation, route }) {
         <SubmitButton title={t('auth.loginButton')} loading={loading} onPress={submit} />
 
         <TouchableOpacity style={AuthStyles.secondaryButton} onPress={() => navigation.navigate('ForgotPassword')}>
-          <Text style={AuthStyles.secondaryButtonText}>{t('auth.forgotPassword')}</Text>
+          <Text style={[AuthStyles.secondaryButtonText, { color: colors.primary }]}>{t('auth.forgotPassword')}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={AuthStyles.secondaryButton} onPress={() => navigation.navigate('Register')}>
-          <Text style={AuthStyles.secondaryButtonText}>{t('auth.createAccount')}</Text>
+          <Text style={[AuthStyles.secondaryButtonText, { color: colors.primary }]}>{t('auth.createAccount')}</Text>
         </TouchableOpacity>
       </View>
     </View>

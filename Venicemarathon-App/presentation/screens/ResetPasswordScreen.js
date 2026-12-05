@@ -9,10 +9,12 @@ import FormError from '../components/FormError';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import useAsyncAction from '../hooks/useAsyncAction';
 
 export default function ResetPasswordScreen({ navigation }) {
   const { t } = useLanguage();
+  const { colors, isDark } = useTheme();
   const [token, setToken] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
@@ -26,13 +28,13 @@ export default function ResetPasswordScreen({ navigation }) {
     });
 
   return (
-    <View style={AuthStyles.container}>
-      <StatusBar style="dark" />
+    <View style={[AuthStyles.container, { backgroundColor: colors.background }]}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       <FloatingBackButton onPress={() => navigation.goBack()} />
 
-      <View style={AuthStyles.form}>
-        <Text style={AuthStyles.title}>{t('auth.resetTitle')}</Text>
-        <Text style={AuthStyles.subtitle}>{t('auth.resetSubtitle')}</Text>
+      <View style={[AuthStyles.form, { backgroundColor: colors.card }]}>
+        <Text style={[AuthStyles.title, { color: colors.primary }]}>{t('auth.resetTitle')}</Text>
+        <Text style={[AuthStyles.subtitle, { color: colors.subText }]}>{t('auth.resetSubtitle')}</Text>
 
         <FormField label={t('auth.code')} placeholder={t('auth.codePlaceholder')} autoCapitalize="none" value={token} onChangeText={setToken} />
         <FormField label={t('auth.newPassword')} placeholder={t('auth.newPasswordPlaceholder')} secureTextEntry autoCapitalize="none" value={newPassword} onChangeText={setNewPassword} />

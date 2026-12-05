@@ -1,10 +1,24 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import * as SecureStore from 'expo-secure-store';
 
+const UNIT_KEY = 'venice_unit';
 const UnitContext = createContext();
 
 export function UnitProvider({ children }) {
-  // 'km' par défaut, se réinitialise au redémarrage de l'app
-  const [unit, setUnit] = useState('km');
+  const [unit, setUnitState] = useState('km');
+
+  useEffect(() => {
+    SecureStore.getItemAsync(UNIT_KEY).then((val) => {
+      if (val === 'km' || val === 'mi') {
+        setUnitState(val);
+      }
+    }).catch(() => {});
+  }, []);
+
+  const setUnit = (newUnit) => {
+    setUnitState(newUnit);
+    SecureStore.setItemAsync(UNIT_KEY, newUnit).catch(() => {});
+  };
 
   const formatDistance = (meters) => {
     const dist = Number(meters) || 0;

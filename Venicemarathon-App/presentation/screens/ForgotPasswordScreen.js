@@ -9,10 +9,12 @@ import FormError from '../components/FormError';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import useAsyncAction from '../hooks/useAsyncAction';
 
 export default function ForgotPasswordScreen({ navigation }) {
   const { t } = useLanguage();
+  const { colors, isDark } = useTheme();
   const [email, setEmail] = useState('');
   const { loading, error, run } = useAsyncAction();
 
@@ -24,13 +26,13 @@ export default function ForgotPasswordScreen({ navigation }) {
     });
 
   return (
-    <View style={AuthStyles.container}>
-      <StatusBar style="dark" />
+    <View style={[AuthStyles.container, { backgroundColor: colors.background }]}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       <FloatingBackButton onPress={() => navigation.goBack()} />
 
-      <View style={AuthStyles.form}>
-        <Text style={AuthStyles.title}>{t('auth.forgotTitle')}</Text>
-        <Text style={AuthStyles.subtitle}>{t('auth.forgotSubtitle')}</Text>
+      <View style={[AuthStyles.form, { backgroundColor: colors.card }]}>
+        <Text style={[AuthStyles.title, { color: colors.primary }]}>{t('auth.forgotTitle')}</Text>
+        <Text style={[AuthStyles.subtitle, { color: colors.subText }]}>{t('auth.forgotSubtitle')}</Text>
 
         <FormField
           label={t('auth.email')}
@@ -45,7 +47,7 @@ export default function ForgotPasswordScreen({ navigation }) {
         <SubmitButton title={t('auth.send')} loading={loading} onPress={submit} />
 
         <TouchableOpacity style={AuthStyles.secondaryButton} onPress={() => navigation.navigate('ResetPassword')}>
-          <Text style={AuthStyles.secondaryButtonText}>{t('auth.hasCode')}</Text>
+          <Text style={[AuthStyles.secondaryButtonText, { color: colors.primary }]}>{t('auth.hasCode')}</Text>
         </TouchableOpacity>
       </View>
     </View>

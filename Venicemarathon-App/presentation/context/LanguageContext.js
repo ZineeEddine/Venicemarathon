@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import * as SecureStore from 'expo-secure-store';
 import { fr } from '../i18n/fr';
 import { en } from '../i18n/en';
 import { es } from '../i18n/es';
@@ -7,11 +8,26 @@ import { pt } from '../i18n/pt';
 import { de } from '../i18n/de';
 
 const translations = { fr, en, es, it, pt, de };
-
+const LOCALE_KEY = 'venice_locale';
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [locale, setLocale] = useState('fr');
+  const [locale, setLocaleState] = useState('fr');
+
+  useEffect(() => {
+    SecureStore.getItemAsync(LOCALE_KEY).then((val) => {
+      if (val && translations[val]) {
+        setLocaleState(val);
+      }
+    }).catch(() => {});
+  }, []);
+
+  const setLocale = (newLocale) => {
+    if (translations[newLocale]) {
+      setLocaleState(newLocale);
+      SecureStore.setItemAsync(LOCALE_KEY, newLocale).catch(() => {});
+    }
+  };
 
   const t = (key) => {
     const keys = key.split('.');
@@ -20,7 +36,6 @@ export function LanguageProvider({ children }) {
       value = value?.[k];
       if (value === undefined) break;
     }
-    // Fallback en français si la clé est introuvable dans la langue active
     if (value === undefined) {
       let fallback = translations.fr;
       for (const k of keys) {

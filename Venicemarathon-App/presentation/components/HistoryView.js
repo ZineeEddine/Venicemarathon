@@ -16,6 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { runUseCases } from '../../di/container';
 import { useUnit } from '../context/UnitContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import OsmMapView from './OsmMapView';
 
 function FullScreenReplayModal({ visible, points, onClose, runTitle }) {
@@ -80,6 +81,7 @@ function FullScreenReplayModal({ visible, points, onClose, runTitle }) {
 function RunCard({ run, index, totalCount, onDelete, deleting }) {
   const { formatDistance, formatSpeed } = useUnit();
   const { t } = useLanguage();
+  const { colors } = useTheme();
 
   const [flipped, setFlipped] = useState(false);
   const [points, setPoints] = useState([]);
@@ -158,6 +160,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
             pointerEvents={flipped ? 'none' : 'auto'}
             style={[
               styles.card,
+              { backgroundColor: colors.card },
               {
                 transform: [
                   { perspective: 1000 },
@@ -168,7 +171,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
         >
           <View style={styles.cardHeader}>
             <View style={styles.headerInfo}>
-              <Text style={styles.runTitle}>{runName}</Text>
+              <Text style={[styles.runTitle, { color: colors.primary }]}>{runName}</Text>
               <Text style={styles.date}>{formatDate(run.startedAt)}</Text>
             </View>
 
@@ -203,22 +206,22 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
             </View>
           </View>
 
-          <View style={styles.divider} />
+          <View style={[styles.divider, { backgroundColor: colors.border }]} />
 
           <View style={styles.statsRow}>
             <View style={styles.stat}>
               <Text style={styles.label}>{t('history.time')}</Text>
-              <Text style={styles.value}>{formatDuration(run.durationS)}</Text>
+              <Text style={[styles.value, { color: colors.text }]}>{formatDuration(run.durationS)}</Text>
             </View>
 
             <View style={styles.stat}>
               <Text style={styles.label}>{t('history.distance')}</Text>
-              <Text style={styles.value}>{formatDistance(run.distanceM)}</Text>
+              <Text style={[styles.value, { color: colors.text }]}>{formatDistance(run.distanceM)}</Text>
             </View>
 
             <View style={styles.stat}>
               <Text style={styles.label}>{t('history.avgSpeed')}</Text>
-              <Text style={styles.value}>
+              <Text style={[styles.value, { color: colors.text }]}>
                 {formatSpeed(run.distanceM, run.durationS)}
               </Text>
             </View>
@@ -231,6 +234,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
             style={[
               styles.card,
               styles.backCard,
+              { backgroundColor: colors.card },
               {
                 transform: [
                   { perspective: 1000 },
@@ -240,7 +244,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
             ]}
         >
           <View style={styles.mapCardHeader}>
-            <Text style={styles.runTitle}>{t('history.replayTitle')}</Text>
+            <Text style={[styles.runTitle, { color: colors.primary }]}>{t('history.replayTitle')}</Text>
             <TouchableOpacity
                 style={styles.closeButton}
                 onPress={handleToggleView}
@@ -282,6 +286,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
 
 export default function HistoryView() {
   const { t } = useLanguage();
+  const { colors } = useTheme();
   const [runs, setRuns] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null);
@@ -362,8 +367,8 @@ export default function HistoryView() {
   };
 
   return (
-      <View style={styles.container}>
-        <Text style={styles.title}>
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <Text style={[styles.title, { color: colors.primary }]}>
           {t('history.title')}
         </Text>
 
@@ -376,7 +381,7 @@ export default function HistoryView() {
             </View>
         ) : runs.length === 0 ? (
             <View style={styles.center}>
-              <Text style={styles.emptyTitle}>
+              <Text style={[styles.emptyTitle, { color: colors.text }]}>
                 {t('history.noRuns')}
               </Text>
 
@@ -410,13 +415,11 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 20,
     paddingTop: 60,
-    backgroundColor: '#F4F6FA',
   },
 
   title: {
     fontSize: 27,
     fontWeight: 'bold',
-    color: '#7A2175',
     marginBottom: 25,
   },
 
@@ -434,7 +437,6 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#FFFFFF',
     borderRadius: 18,
     padding: 18,
     elevation: 3,
@@ -483,7 +485,6 @@ const styles = StyleSheet.create({
   runTitle: {
     fontSize: 19,
     fontWeight: 'bold',
-    color: '#7A2175',
   },
 
   date: {
@@ -508,7 +509,6 @@ const styles = StyleSheet.create({
 
   divider: {
     height: 1,
-    backgroundColor: '#E8ECF2',
     marginVertical: 14,
   },
 
@@ -530,7 +530,6 @@ const styles = StyleSheet.create({
   value: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#222222',
   },
 
   mapCardHeader: {
@@ -652,7 +651,6 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 17,
     fontWeight: 'bold',
-    color: '#333333',
   },
 
   emptyText: {

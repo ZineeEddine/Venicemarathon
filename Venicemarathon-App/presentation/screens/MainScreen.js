@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 
 import {
@@ -9,18 +8,19 @@ import {
 } from 'react-native';
 
 import FloatingBottomNav from '../components/FloatingBottomNav';
-import FloatingBackButton from '../components/FloatingBackButton';
 import RunningView from '../components/RunningView';
 import HistoryView from '../components/HistoryView';
 import SettingsView from '../components/SettingsView';
 
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 export default function MainScreen({ navigation }) {
     const [selected, setSelected] = useState('running');
     const [sessionActive, setSessionActive] = useState(false);
 
     const { logout } = useAuth();
+    const { colors, isDark } = useTheme();
 
     const confirmLogout = () =>
         Alert.alert('Déconnexion', 'Veux-tu te déconnecter ?', [
@@ -33,8 +33,8 @@ export default function MainScreen({ navigation }) {
         ]);
 
     return (
-        <View style={styles.container}>
-            <StatusBar barStyle="dark-content" />
+        <View style={[styles.container, { backgroundColor: colors.background }]}>
+            <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
 
             {selected === 'running' && (
                 <RunningView onSessionChange={setSessionActive} />
@@ -52,9 +52,6 @@ export default function MainScreen({ navigation }) {
                 />
             )}
 
-            {/* Pas de retour au Login pendant un run */}
-
-
             <FloatingBottomNav
                 selected={selected}
                 onSelect={setSelected}
@@ -67,6 +64,5 @@ export default function MainScreen({ navigation }) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#F4F6FA',
     },
 });

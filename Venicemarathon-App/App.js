@@ -8,6 +8,7 @@ import { AuthProvider, useAuth } from './presentation/context/AuthContext';
 import { MarkerProvider } from './presentation/context/MarkerContext';
 import { UnitProvider } from './presentation/context/UnitContext';
 import { LanguageProvider } from './presentation/context/LanguageContext';
+import { ThemeProvider } from './presentation/context/ThemeContext';
 
 import ChangePasswordScreen from './presentation/screens/ChangePasswordScreen';
 import ForgotPasswordScreen from './presentation/screens/ForgotPasswordScreen';
@@ -73,9 +74,11 @@ export default function App() {
             <MarkerProvider>
                 <UnitProvider>
                     <LanguageProvider>
-                        <NavigationContainer>
-                            <RootNavigator />
-                        </NavigationContainer>
+                        <ThemeProvider>
+                            <NavigationContainer>
+                                <RootNavigator />
+                            </NavigationContainer>
+                        </ThemeProvider>
                     </LanguageProvider>
                 </UnitProvider>
             </MarkerProvider>

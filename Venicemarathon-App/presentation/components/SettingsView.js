@@ -6,7 +6,9 @@ import { MARKERS } from '../markers';
 import { useMarker } from '../context/MarkerContext';
 import { useUnit } from '../context/UnitContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import BottomSheet from './BottomSheet';
+import FloatingThemeButton from './FloatingThemeButton';
 
 const UNITS = [
   { code: 'km', label: 'Kilomètres (km)' },
@@ -17,6 +19,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
   const { selectedMarker, setSelectedMarker } = useMarker();
   const { unit: currentUnit, setUnit: setCurrentUnit } = useUnit();
   const { t } = useLanguage();
+  const { colors } = useTheme();
 
   const [unit, setUnit] = useState(currentUnit);
   const [marker, setMarker] = useState(selectedMarker || 'default');
@@ -51,14 +54,15 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <FloatingThemeButton />
       <Text style={styles.title}>{t('settings.title')}</Text>
 
       {items.map((item) => (
         <TouchableOpacity
           key={item.id}
           activeOpacity={0.8}
-          style={styles.card}
+          style={[styles.card, { backgroundColor: colors.card }]}
           onPress={item.onPress}
         >
           <Ionicons
@@ -66,10 +70,10 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
             size={24}
             color={item.danger ? '#D32F2F' : '#7A2175'}
           />
-          <Text style={[styles.label, item.danger && styles.danger]}>
+          <Text style={[styles.label, { color: colors.text }, item.danger && styles.danger]}>
             {item.label}
           </Text>
-          <Ionicons name="chevron-forward" size={20} color="#999" />
+          <Ionicons name="chevron-forward" size={20} color={colors.subText} />
         </TouchableOpacity>
       ))}
 
@@ -84,10 +88,10 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
           <TouchableOpacity
             key={u.code}
             activeOpacity={0.8}
-            style={styles.row}
+            style={[styles.row, { borderBottomColor: colors.border }]}
             onPress={() => setUnit(u.code)}
           >
-            <Text style={styles.rowText}>{u.label}</Text>
+            <Text style={[styles.rowText, { color: colors.text }]}>{u.label}</Text>
             {unit === u.code && (
               <Ionicons name="checkmark-circle" size={24} color="#7A2175" />
             )}
@@ -110,6 +114,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
             onPress={() => setMarker('default')}
             style={[
               styles.markerOuter,
+              { backgroundColor: colors.background, borderColor: colors.border },
               marker === 'default' && styles.markerSelected,
             ]}
           >
@@ -119,7 +124,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
                 name="checkmark-circle"
                 size={18}
                 color="#7A2175"
-                style={styles.markerCheck}
+                style={[styles.markerCheck, { backgroundColor: colors.card }]}
               />
             )}
           </TouchableOpacity>
@@ -134,6 +139,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
                 onPress={() => setMarker(m.code)}
                 style={[
                   styles.markerOuter,
+                  { backgroundColor: colors.background, borderColor: colors.border },
                   marker === m.code && styles.markerSelected,
                 ]}
               >
@@ -144,7 +150,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
                     name="checkmark-circle"
                     size={18}
                     color="#7A2175"
-                    style={styles.markerCheck}
+                    style={[styles.markerCheck, { backgroundColor: colors.card }]}
                   />
                 )}
               </TouchableOpacity>
@@ -162,7 +168,6 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
     padding: 20,
     borderRadius: 20,
     marginBottom: 16,
@@ -172,7 +177,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
   },
-  label: { flex: 1, marginLeft: 15, fontSize: 16, fontWeight: '600', color: '#333' },
+  label: { flex: 1, marginLeft: 15, fontSize: 16, fontWeight: '600' },
   danger: { color: '#D32F2F' },
 
   row: {
@@ -181,9 +186,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#EEE',
   },
-  rowText: { fontSize: 16, color: '#333' },
+  rowText: { fontSize: 16 },
 
   markers: {
     flexDirection: 'row',
@@ -197,11 +201,9 @@ const styles = StyleSheet.create({
     height: 58,
     borderRadius: 16,
     borderWidth: 2,
-    borderColor: '#EEE',
     justifyContent: 'center',
     alignItems: 'center',
     position: 'relative',
-    backgroundColor: '#FAFAFA',
   },
   markerSelected: { borderColor: '#7A2175', backgroundColor: '#FDF4FC' },
   defaultDot: {
@@ -216,7 +218,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -7,
     right: -7,
-    backgroundColor: '#FFFFFF',
     borderRadius: 10,
   },
 });

@@ -4,14 +4,17 @@ import { Alert, Text, TouchableOpacity, View } from 'react-native';
 
 import { authUseCases } from '../../di/container';
 import AuthStyles from '../../styles/AuthStyles';
+import FloatingBackButton from '../components/FloatingBackButton';
 import FormError from '../components/FormError';
 import FormField from '../components/FormField';
 import SubmitButton from '../components/SubmitButton';
 import { useLanguage } from '../context/LanguageContext';
+import { useTheme } from '../context/ThemeContext';
 import useAsyncAction from '../hooks/useAsyncAction';
 
 export default function RegisterScreen({ navigation }) {
   const { t } = useLanguage();
+  const { colors, isDark } = useTheme();
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -25,12 +28,13 @@ export default function RegisterScreen({ navigation }) {
     });
 
   return (
-    <View style={AuthStyles.container}>
-      <StatusBar style="dark" />
+    <View style={[AuthStyles.container, { backgroundColor: colors.background }]}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <FloatingBackButton onPress={() => navigation.goBack()} />
 
-      <View style={AuthStyles.form}>
-        <Text style={AuthStyles.title}>{t('auth.registerTitle')}</Text>
-        <Text style={AuthStyles.subtitle}>{t('auth.registerSubtitle')}</Text>
+      <View style={[AuthStyles.form, { backgroundColor: colors.card }]}>
+        <Text style={[AuthStyles.title, { color: colors.primary }]}>{t('auth.registerTitle')}</Text>
+        <Text style={[AuthStyles.subtitle, { color: colors.subText }]}>{t('auth.registerSubtitle')}</Text>
 
         <FormField
           label={t('auth.fullName')}
@@ -61,7 +65,7 @@ export default function RegisterScreen({ navigation }) {
         <SubmitButton title={t('auth.registerButton')} loading={loading} onPress={submit} />
 
         <TouchableOpacity style={AuthStyles.secondaryButton} onPress={() => navigation.popTo('Login')}>
-          <Text style={AuthStyles.secondaryButtonText}>{t('auth.hasAccount')}</Text>
+          <Text style={[AuthStyles.secondaryButtonText, { color: colors.primary }]}>{t('auth.hasAccount')}</Text>
         </TouchableOpacity>
       </View>
     </View>
