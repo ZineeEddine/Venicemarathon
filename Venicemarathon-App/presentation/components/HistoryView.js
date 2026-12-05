@@ -18,6 +18,8 @@ import { useUnit } from '../context/UnitContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import OsmMapView from './OsmMapView';
+import RunReplayModal from './RunReplayModal';
+import ImportGpxButton from './ImportGpxButton';
 
 function FullScreenReplayModal({ visible, points, onClose, runTitle }) {
   const { t } = useLanguage();
@@ -87,6 +89,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
   const [points, setPoints] = useState([]);
   const [loadingPoints, setLoadingPoints] = useState(false);
   const [showReplayModal, setShowReplayModal] = useState(false);
+  const [replaying, setReplaying] = useState(false);
 
   const rotate = useRef(new Animated.Value(0)).current;
 
@@ -151,10 +154,10 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
     });
   };
 
-  const runName = `${t('history.runNumber')} ${totalCount - index}`;
+  const runName = run.title || `${t('history.runNumber')} ${totalCount - index}`;
 
   return (
-      <View style={styles.cardContainer}>
+      <View style={[styles.cardContainer, flipped && { height: 225 }]}>
         {/* FACE AVANT */}
         <Animated.View
             pointerEvents={flipped ? 'none' : 'auto'}
@@ -262,6 +265,14 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
             />
           </View>
 
+          <TouchableOpacity
+            style={[styles.closeButton, { marginTop: 10, alignItems: 'center' }, points.length < 2 && { opacity: 0.4 }]}
+            onPress={() => setReplaying(true)}
+            disabled={points.length < 2}
+          >
+            <Text style={styles.closeButtonText}>▶ Revoir le run</Text>
+          </TouchableOpacity>
+
           {/* BOUTON PLAY (REJOUER EN TEMPS RÉEL) EN DESSOUS DE LA CARTE */}
           <TouchableOpacity
               style={styles.playButton}
@@ -272,6 +283,14 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
             <Text style={styles.playButtonText}>{t('history.replay')}</Text>
           </TouchableOpacity>
         </Animated.View>
+
+        {replaying && (
+          <RunReplayModal
+            points={points}
+            durationS={run.durationS}
+            onClose={() => setReplaying(false)}
+          />
+        )}
 
         {/* MODAL PLEIN ÉCRAN POUR REJOUER EN TEMPS RÉEL */}
         <FullScreenReplayModal
@@ -372,6 +391,8 @@ export default function HistoryView() {
           {t('history.title')}
         </Text>
 
+        <ImportGpxButton onImported={fetchRuns} />
+
         {loading ? (
             <View style={styles.center}>
               <ActivityIndicator size="large" color="#7A2175" />
@@ -448,7 +469,7 @@ const styles = StyleSheet.create({
   },
 
   backCard: {
-    height: 210,
+    height: 225,
   },
 
   cardHeader: {

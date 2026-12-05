@@ -30,6 +30,10 @@ jest.mock('expo-keep-awake', () => ({
   deactivateKeepAwake: jest.fn(),
 }));
 
+jest.mock('expo-document-picker', () => ({
+  getDocumentAsync: jest.fn(),
+}), { virtual: true });
+
 jest.mock('react-native-webview', () => {
   const React = require('react');
   const { View } = require('react-native');

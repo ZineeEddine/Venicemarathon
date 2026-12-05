@@ -52,6 +52,9 @@ export default function useRunTracker() {
       latitude: loc.coords.latitude,
       longitude: loc.coords.longitude,
     };
+    if (loc.timestamp) {
+      coord.recordedAt = new Date(loc.timestamp).toISOString();
+    }
     positionRef.current = coord;
     setPosition(coord);
 

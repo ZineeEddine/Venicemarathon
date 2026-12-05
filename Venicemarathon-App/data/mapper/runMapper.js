@@ -21,6 +21,7 @@ export const toRunDetails = (response) => ({
   points: (response.points ?? []).map(p => ({
     latitude: p.latitude,
     longitude: p.longitude,
+    recordedAt: p.recordedAt,
   })),
 });
 
