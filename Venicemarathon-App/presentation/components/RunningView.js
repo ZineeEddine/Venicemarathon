@@ -20,6 +20,7 @@ import {
 import OsmMapView from './OsmMapView';
 import useRunTracker from '../hooks/useRunTracker';
 import { useMarker } from '../context/MarkerContext';
+import { useUnit } from '../context/UnitContext';
 import { markerXml } from '../markers/markerXml';
 
 const BLUE = '#7A2175';
@@ -32,12 +33,6 @@ function formatTime(ms) {
   const s = String(total % 60).padStart(2, '0');
 
   return `${h}:${m}:${s}`;
-}
-
-function formatDistance(meters) {
-  return meters < 1000
-      ? `${Math.round(meters)} m`
-      : `${(meters / 1000).toFixed(2)} km`;
 }
 
 export default function RunningView({ onSessionChange }) {
@@ -56,6 +51,7 @@ export default function RunningView({ onSessionChange }) {
   } = useRunTracker();
 
   const { selectedMarker } = useMarker();
+  const { formatDistance } = useUnit();
   const customMarkerXml = selectedMarker && markerXml[selectedMarker] ? markerXml[selectedMarker] : null;
 
   const [saving, setSaving] = useState(false);

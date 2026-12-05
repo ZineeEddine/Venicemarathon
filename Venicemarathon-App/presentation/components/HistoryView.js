@@ -14,6 +14,7 @@ import {
 
 import { Ionicons } from '@expo/vector-icons';
 import { runUseCases } from '../../di/container';
+import { useUnit } from '../context/UnitContext';
 import OsmMapView from './OsmMapView';
 
 function FullScreenReplayModal({ visible, points, onClose, runTitle }) {
@@ -75,6 +76,8 @@ function FullScreenReplayModal({ visible, points, onClose, runTitle }) {
 }
 
 function RunCard({ run, index, totalCount, onDelete, deleting }) {
+  const { formatDistance, formatSpeed } = useUnit();
+
   const [flipped, setFlipped] = useState(false);
   const [points, setPoints] = useState([]);
   const [loadingPoints, setLoadingPoints] = useState(false);
@@ -127,25 +130,6 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
       return `${hours}h ${minutes}min`;
     }
     return `${minutes}min ${seconds}s`;
-  };
-
-  // Formatage de la distance
-  const formatDistance = (distanceM) => {
-    const distance = Number(distanceM) || 0;
-    return distance >= 1000
-        ? `${(distance / 1000).toFixed(2)} km`
-        : `${Math.round(distance)} m`;
-  };
-
-  // Calcul vitesse moyenne en km/h
-  const calculateSpeed = (distanceM, durationS) => {
-    const distance = Number(distanceM) || 0;
-    const duration = Number(durationS) || 0;
-
-    if (distance <= 0 || duration <= 0) {
-      return '0.0 km/h';
-    }
-    return `${((distance / duration) * 3.6).toFixed(1)} km/h`;
   };
 
   // Formatage de la date
@@ -232,7 +216,7 @@ function RunCard({ run, index, totalCount, onDelete, deleting }) {
             <View style={styles.stat}>
               <Text style={styles.label}>Vitesse moyenne</Text>
               <Text style={styles.value}>
-                {calculateSpeed(run.distanceM, run.durationS)}
+                {formatSpeed(run.distanceM, run.durationS)}
               </Text>
             </View>
           </View>

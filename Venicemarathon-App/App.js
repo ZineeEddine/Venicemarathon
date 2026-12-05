@@ -6,6 +6,7 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { AuthProvider, useAuth } from './presentation/context/AuthContext';
 import { MarkerProvider } from './presentation/context/MarkerContext';
+import { UnitProvider } from './presentation/context/UnitContext';
 
 import ChangePasswordScreen from './presentation/screens/ChangePasswordScreen';
 import ForgotPasswordScreen from './presentation/screens/ForgotPasswordScreen';
@@ -69,9 +70,11 @@ export default function App() {
     return (
         <AuthProvider>
             <MarkerProvider>
-                <NavigationContainer>
-                    <RootNavigator />
-                </NavigationContainer>
+                <UnitProvider>
+                    <NavigationContainer>
+                        <RootNavigator />
+                    </NavigationContainer>
+                </UnitProvider>
             </MarkerProvider>
         </AuthProvider>
     );

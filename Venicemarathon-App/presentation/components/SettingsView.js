@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { MARKERS } from '../markers';
 import { useMarker } from '../context/MarkerContext';
+import { useUnit } from '../context/UnitContext';
 import BottomSheet from './BottomSheet';
 
 const UNITS = [
@@ -13,14 +14,19 @@ const UNITS = [
 
 export default function SettingsView({ onLanguage, onPassword, onLogout }) {
   const { selectedMarker, setSelectedMarker } = useMarker();
+  const { unit: currentUnit, setUnit: setCurrentUnit } = useUnit();
 
-  const [unit, setUnit] = useState('km');
+  const [unit, setUnit] = useState(currentUnit);
   const [marker, setMarker] = useState(selectedMarker || 'default');
   const [sheet, setSheet] = useState(null); // null | 'unit' | 'marker'
 
   useEffect(() => {
     setMarker(selectedMarker || 'default');
   }, [selectedMarker]);
+
+  useEffect(() => {
+    setUnit(currentUnit);
+  }, [currentUnit]);
 
   const items = [
     { id: 'language', label: 'Changer de langue', icon: 'language-outline', onPress: onLanguage },
@@ -32,6 +38,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
 
   const saveUnit = () => {
     console.log('Unité sauvegardée :', unit);
+    setCurrentUnit(unit);
     setSheet(null);
   };
 
