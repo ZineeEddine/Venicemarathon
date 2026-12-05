@@ -154,7 +154,7 @@ export default function HistoryView() {
 
         {loading ? (
             <View style={styles.center}>
-              <ActivityIndicator size="large" color="#1746A2" />
+              <ActivityIndicator size="large" color="#7A2175" />
               <Text style={styles.loadingText}>
                 Chargement des courses...
               </Text>
@@ -258,7 +258,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 27,
     fontWeight: 'bold',
-    color: '#1746A2',
+    color: '#7A2175',
     marginBottom: 25,
   },
 
@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
   runTitle: {
     fontSize: 19,
     fontWeight: 'bold',
-    color: '#1746A2',
+    color: '#7A2175',
   },
 
   date: {

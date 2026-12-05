@@ -47,7 +47,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
           <Ionicons
             name={item.icon}
             size={24}
-            color={item.danger ? '#D32F2F' : '#1746A2'}
+            color={item.danger ? '#D32F2F' : '#7A2175'}
           />
           <Text style={[styles.label, item.danger && styles.danger]}>
             {item.label}
@@ -72,7 +72,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
           >
             <Text style={styles.rowText}>{u.label}</Text>
             {unit === u.code && (
-              <Ionicons name="checkmark-circle" size={24} color="#1746A2" />
+              <Ionicons name="checkmark-circle" size={24} color="#7A2175" />
             )}
           </TouchableOpacity>
         ))}
@@ -104,7 +104,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
                   <Ionicons
                     name="checkmark-circle"
                     size={18}
-                    color="#1746A2"
+                    color="#7A2175"
                     style={styles.markerCheck}
                   />
                 )}
@@ -119,7 +119,7 @@ export default function SettingsView({ onLanguage, onPassword, onLogout }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, paddingTop: 120, paddingHorizontal: 25 },
-  title: { fontSize: 30, fontWeight: 'bold', color: '#1746A2', marginBottom: 25 },
+  title: { fontSize: 30, fontWeight: 'bold', color: '#7A2175', marginBottom: 25 },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     position: 'relative',
   },
-  markerSelected: { borderColor: '#1746A2', backgroundColor: '#EEF3FF' },
+  markerSelected: { borderColor: '#7A2175', backgroundColor: '#FDF4FC' },
   markerCheck: {
     position: 'absolute',
     top: -7,

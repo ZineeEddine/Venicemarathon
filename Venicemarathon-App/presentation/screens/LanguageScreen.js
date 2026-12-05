@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     paddingTop: 120,
     paddingBottom: 40,
   },
-  title: { fontSize: 28, fontWeight: 'bold', color: '#1746A2' },
+  title: { fontSize: 28, fontWeight: 'bold', color: '#7A2175' },
   middle: { flex: 1, justifyContent: 'center' },
   list: { paddingVertical: 20, paddingHorizontal: 5, gap: 16 },
   circle: {
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
   },
-  circleActive: { borderColor: '#1746A2' },
+  circleActive: { borderColor: '#7A2175' },
   flag: { fontSize: 46 },
   selectedLabel: {
     textAlign: 'center',
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   button: {
-    backgroundColor: '#1746A2',
+    backgroundColor: '#7A2175',
     padding: 16,
     borderRadius: 10,
     alignItems: 'center',

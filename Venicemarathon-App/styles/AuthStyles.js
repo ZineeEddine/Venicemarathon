@@ -23,7 +23,7 @@ const AuthStyles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#1746A2',
+    color: '#7A2175',
   },
 
   subtitle: {
@@ -51,7 +51,7 @@ const AuthStyles = StyleSheet.create({
   },
 
   primaryButton: {
-    backgroundColor: '#1746A2',
+    backgroundColor: '#7A2175',
     padding: 16,
     borderRadius: 10,
     alignItems: 'center',
@@ -70,7 +70,7 @@ const AuthStyles = StyleSheet.create({
   },
 
   secondaryButtonText: {
-    color: '#1746A2',
+    color: '#7A2175',
     fontSize: 15,
     fontWeight: 'bold',
   },

@@ -58,11 +58,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: '#1746A2',
+    color: '#7A2175',
     marginBottom: 20,
   },
   button: {
-    backgroundColor: '#1746A2',
+    backgroundColor: '#7A2175',
     padding: 16,
     borderRadius: 10,
     alignItems: 'center',

@@ -8,7 +8,7 @@ import { LEAFLET_CSS, LEAFLET_JS } from './leafletAssets';
 export function buildOsmMapHtml({
   initialCenter = { latitude: 45.4408, longitude: 12.3155 },
   initialZoom = 17,
-  lineColor = '#1746A2',
+  lineColor = '#7A2175',
 } = {}) {
   const safeLat = Number(initialCenter.latitude) || 45.4408;
   const safeLng = Number(initialCenter.longitude) || 12.3155;

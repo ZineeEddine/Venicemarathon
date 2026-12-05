@@ -12,7 +12,7 @@ export default function FloatingBackButton({ onPress }) {
       <Ionicons
         name="arrow-back"
         size={25}
-        color="#1746A2"
+        color="#7A2175"
       />
     </TouchableOpacity>
   );

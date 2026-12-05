@@ -22,7 +22,7 @@ function RootNavigator() {
     if (restoring) {
         return (
             <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <ActivityIndicator size="large" color="#1746A2" />
+                <ActivityIndicator size="large" color="#7A2175" />
             </View>
         );
     }
@@ -60,7 +60,7 @@ export default function App() {
     if (!fontsLoaded) {
         return (
             <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <ActivityIndicator size="large" color="#1746A2" />
+                <ActivityIndicator size="large" color="#7A2175" />
             </View>
         );
     }

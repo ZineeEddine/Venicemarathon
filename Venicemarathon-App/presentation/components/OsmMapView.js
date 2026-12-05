@@ -15,7 +15,7 @@ export default function OsmMapView({
   path = [],
   initialCenter = DEFAULT_CENTER,
   initialZoom = 17,
-  lineColor = '#1746A2',
+  lineColor = '#7A2175',
   style,
 }) {
   const webViewRef = useRef(null);

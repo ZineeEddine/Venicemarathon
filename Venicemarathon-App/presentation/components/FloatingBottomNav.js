@@ -49,7 +49,7 @@ export default function FloatingBottomNav({
             <Ionicons
               name={item.icon}
               size={25}
-              color={active ? '#FFFFFF' : '#1746A2'}
+              color={active ? '#FFFFFF' : '#7A2175'}
             />
           </TouchableOpacity>
         );
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   },
 
   activeButton: {
-    backgroundColor: '#1746A2',
+    backgroundColor: '#7A2175',
 
     elevation: 12,
 

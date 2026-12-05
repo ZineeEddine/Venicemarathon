@@ -22,7 +22,7 @@ import OsmMapView from './OsmMapView';
 
 import useRunTracker from '../hooks/useRunTracker';
 
-const BLUE = '#1746A2';
+const BLUE = '#7A2175';
 const VENICE = { latitude: 45.4408, longitude: 12.3155 };
 
 function formatTime(ms) {
