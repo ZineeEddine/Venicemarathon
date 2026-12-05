@@ -142,6 +142,7 @@ describe('RunningView', () => {
         distanceM: 540,
         durationS: 125,
         caloriesKcal: null,
+        points: [],
       });
     });
 

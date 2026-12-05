@@ -40,6 +40,7 @@ describe('RunRepositoryImpl', () => {
       distanceM: 10000,
       durationS: 3000,
       caloriesKcal: null,
+      points: [],
     });
     expect(run.id).toBe('run-1');
     expect(run.startedAt).toBeInstanceOf(Date);
@@ -60,16 +61,17 @@ describe('RunRepositoryImpl', () => {
     expect(result.runs[0].startedAt).toBeInstanceOf(Date);
   });
 
-  test('getById delegates to remote.getById and maps domain Run', async () => {
+  test('getById delegates to remote.getById and maps domain Run Details', async () => {
     const remote = makeRemote();
-    remote.getById.mockResolvedValue({ run: sampleDto });
+    remote.getById.mockResolvedValue({ run: sampleDto, points: [] });
 
     const repo = new RunRepositoryImpl(remote);
-    const run = await repo.getById('run-1');
+    const details = await repo.getById('run-1');
 
     expect(remote.getById).toHaveBeenCalledWith('run-1');
-    expect(run.id).toBe('run-1');
-    expect(run.title).toBe('Venice 10K');
+    expect(details.run.id).toBe('run-1');
+    expect(details.run.title).toBe('Venice 10K');
+    expect(details.points).toEqual([]);
   });
 
   test('delete delegates to remote.delete', async () => {

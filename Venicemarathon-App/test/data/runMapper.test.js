@@ -17,6 +17,7 @@ describe('CreateRunRequest & runMapper', () => {
       distanceM: 5000,
       durationS: 1800,
       caloriesKcal: null,
+      points: [],
     });
   });
 
