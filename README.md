@@ -85,6 +85,18 @@ L'API suit une architecture propre en couches :
    ```bash
    npm run test:ci
    ```
+
+---
+
+## 📦 APK Release & Démonstration
+
+- **Fichier APK** : L'exécutable release `app-release.apk` est disponible à la compilation. Il peut être installé directement sur un appareil ou un émulateur Android soit manuellement (transfert de fichier), soit via la commande ADB :
+  ```bash
+  adb install app-release.apk
+  ```
+- **Checklist de validation** : La checklist finale du projet (**`Projet-final-checklist-hz.pdf`**) a été entièrement vérifiée et validée juste avant la soumission.
+- **Vidéo de démonstration** : La vidéo de démonstration complète de l'application est envoyée séparément par e-mail en raison de son poids important (trop volumineuse pour être incluse dans le dépôt ou un fichier ZIP).
+
 ---
 
 ## 📱 Aperçu de l'application
@@ -105,10 +117,13 @@ L'API suit une architecture propre en couches :
 
 ## 👥 Auteur
 
-HADJ RABAH ZINE EDDINE 
-MASTER 2 YNOV CAMPUS 
-DEVELOPEMENT LOGICIEL MOBILE & IOT
+HADJ RABAH ZINE EDDINE  
+MASTER 2 YNOV CAMPUS  
+DEVELOPPEMENT LOGICIEL MOBILE & IOT  
 
 Projet scolaire - **VeniceMarathon**
 
+---
 
+> **⚠️ Avertissement légal :**
+> Ceci est un projet scolaire et une application simulée de course à pied. En aucun cas cela ne fait office de l'application officielle du Venice Marathon. C'est simplement un passionné de course à pied, ayant couru le marathon de Venise en 3h43, qui a souhaité reprendre le thème pour le projet de développement mobile en cours.
