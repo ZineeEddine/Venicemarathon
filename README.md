@@ -1,3 +1,13 @@
+ <p align="center">
+  <img src="https://github.com/ZineeEddine/Venicemarathon/blob/main/Venicemarathon-App/assets/icon.png" alt="Venice Marathon Logo" width="220"/>
+</p>
+
+<h1 align="center">🏃‍♂️ Venice Marathon 🇮🇹</h1>
+
+<p align="center">
+  Application mobile de suivi de course à pied et de gestion de sessions sportives.
+</p>
+
 # Venice Marathon 🏃‍♂️🇮🇹
 
 Application mobile de suivi de course à pied et de gestion de sessions sportives, développée dans le cadre d'un projet académique (projet scolaire).
