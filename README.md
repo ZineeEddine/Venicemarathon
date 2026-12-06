@@ -105,6 +105,10 @@ L'API suit une architecture propre en couches :
 
 ## 👥 Auteur
 
+HADJ RABAH ZINE EDDINE 
+MASTER 2 YNOV CAMPUS 
+DEVELOPEMENT LOGICIEL MOBILE & IOT
+
 Projet scolaire - **VeniceMarathon**
 
 
