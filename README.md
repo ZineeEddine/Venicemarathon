@@ -75,8 +75,26 @@ L'API suit une architecture propre en couches :
    ```bash
    npm run test:ci
    ```
+---
+
+## 📱 Aperçu de l'application
+
+### Screenshots
+
+| Écran 1 | Écran 2 | Écran 3 |
+|:---:|:---:|:---:|
+| ![Screenshot 1](App-Screens/Screenshot_20261206_000827.png) | ![Screenshot 2](App-Screens/Screenshot_20261206_000836.png) | ![Screenshot 3](App-Screens/Screenshot_20261206_000842.png) |
+| ![Screenshot 4](App-Screens/Screenshot_20261206_000905.png) | ![Screenshot 5](App-Screens/Screenshot_20261206_000915.png) | ![Screenshot 6](App-Screens/Screenshot_20261206_001020.png) |
+| ![Screenshot 7](App-Screens/Screenshot_20261206_001028.png) | ![Screenshot 8](App-Screens/Screenshot_20261206_001048.png) | ![Screenshot 9](App-Screens/Screenshot_20261206_001102.png) |
+| ![Screenshot 10](App-Screens/Screenshot_20261206_001105.png) | ![Screenshot 11](App-Screens/Screenshot_20261206_001110.png) | ![Screenshot 12](App-Screens/Screenshot_20261206_001114.png) |
+| ![Screenshot 13](App-Screens/Screenshot_20261206_001122.png) | ![Screenshot 14](App-Screens/Screenshot_20261206_001126.png) | ![Screenshot 15](App-Screens/Screenshot_20261206_001136.png) |
+| ![Screenshot 16](App-Screens/Screenshot_20261206_005349.png) | ![Screenshot 17](App-Screens/Screenshot_20261206_005419.png) | ![Screenshot 18](App-Screens/Screenshot_20261206_005431.png) |
+| ![Screenshot 19](App-Screens/Screenshot_20261206_005458.png) | | |
 
 ---
 
 ## 👥 Auteur
+
 Projet scolaire - **VeniceMarathon**
+
+
